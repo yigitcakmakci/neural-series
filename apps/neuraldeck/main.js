@@ -99,8 +99,10 @@ function createPanel() {
   win.loadFile(path.join(__dirname, "index.html"));
 }
 
+// Tests: NEURALDECK_TEST_AT ("x,y") opens the panel on the display at that point instead of the one with the cursor.
+const TEST_AT = /^(-?\d+),(-?\d+)$/.exec(process.env.NEURALDECK_TEST_AT || "");
 function placePanel(height) {
-  const d = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
+  const d = screen.getDisplayNearestPoint(TEST_AT ? { x: +TEST_AT[1], y: +TEST_AT[2] } : screen.getCursorScreenPoint()).workArea;
   const h = Math.max(120, Math.min(Math.round(height), d.height - 40));
   win.setBounds({ x: Math.round(d.x + (d.width - WIDTH) / 2), y: Math.round(d.y + d.height * 0.14), width: WIDTH, height: h });
 }

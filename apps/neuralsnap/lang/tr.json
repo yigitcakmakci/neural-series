@@ -77,6 +77,7 @@
   "notify.failed": "Çekim yapılamadı",
   "err.grabber-missing": "Ekran yakalayıcı (sngrab.exe) bulunamadı. NeuralSnap'i yeniden kurmayı dene.",
   "err.grab-failed": "Ekran yakalanamadı: {error}",
+  "err.copy": "Panoya kopyalanamadı: {error}",
   "err.save": "Kaydedilemedi: {error}",
   "err.no-picture": "Dışa verilecek resim yok.",
   "err.open": "{name} açılamadı.",

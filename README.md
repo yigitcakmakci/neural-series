@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yigitcakmakci/neural-series/releases/latest"><img src="https://img.shields.io/badge/release-v1.8.0-fcee0a?style=for-the-badge&labelColor=0c0d15" alt="Release v1.8.0"></a>
+  <a href="https://github.com/yigitcakmakci/neural-series/releases/latest"><img src="https://img.shields.io/badge/release-v1.8.1-fcee0a?style=for-the-badge&labelColor=0c0d15" alt="Release v1.8.1"></a>
   <img src="https://img.shields.io/badge/codename-Taksim-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Codename: Taksim">
   <a href="https://github.com/yigitcakmakci/neural-series/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/yigitcakmakci/neural-series/build.yml?branch=main&style=for-the-badge&labelColor=0c0d15&label=build" alt="Build status"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Windows 10 and 11, 64-bit">
@@ -61,17 +61,17 @@ They are not mock-ups. They are the tools I use every day:
 
 | | Unit | Model | Version | What it is |
 |:-:|---|:-:|:-:|---|
-| <img src="apps/neuralcalc/icon.png" width="44" alt=""> | **NeuralCalc** | `KX-9` | 1.8.0 | Scientific calculator with a readout screen, memory and keyboard input |
-| <img src="apps/neuralpad/icon.png" width="44" alt=""> | **NeuralPad** | `NP-7` | 1.8.0 | Tabbed notepad with find and replace, encodings, sessions and themes |
-| <img src="apps/neuralnav/icon.png" width="44" alt=""> | **NeuralNav** | `NV-4` | 1.8.0 | Tabbed file explorer that can stand in for Windows File Explorer |
-| <img src="apps/neuralterm/icon.png" width="44" alt=""> | **NeuralTerm** | `NT-5` | 1.8.0 | Terminal for PowerShell, PowerShell 7, Command Prompt, Git Bash and WSL |
-| <img src="apps/neuralweb/icon.png" width="44" alt=""> | **NeuralWeb** | `NW-1` | 1.8.0 | Chromium-based web browser with an ad and tracker shield and a password manager |
-| <img src="apps/neuralview/icon.png" width="44" alt=""> | **NeuralView** | `VW-3` | 1.8.0 | Image viewer with folder browsing, zoom, lossless JPEG rotation and EXIF details |
-| <img src="apps/neuraldeck/icon.png" width="44" alt=""> | **NeuralDeck** | `DK-0` | 1.8.0 | Launcher and command palette on a global shortcut: apps, folders, files, sums, searches |
-| <img src="apps/neuralpulse/icon.png" width="44" alt=""> | **NeuralPulse** | `PL-2` | 1.8.0 | System monitor: CPU, memory, disk, network and GPU graphs, and the processes |
-| <img src="apps/neuralsnap/icon.png" width="44" alt=""> | **NeuralSnap** | `SN-8` | 1.8.0 | Screenshot tool on a global shortcut: a region, a window or the screen; arrows, text, pixelate, pin |
+| <img src="apps/neuralcalc/icon.png" width="44" alt=""> | **NeuralCalc** | `KX-9` | 1.8.1 | Scientific calculator with a readout screen, memory and keyboard input |
+| <img src="apps/neuralpad/icon.png" width="44" alt=""> | **NeuralPad** | `NP-7` | 1.8.1 | Tabbed notepad with find and replace, encodings, sessions and themes |
+| <img src="apps/neuralnav/icon.png" width="44" alt=""> | **NeuralNav** | `NV-4` | 1.8.1 | Tabbed file explorer that can stand in for Windows File Explorer |
+| <img src="apps/neuralterm/icon.png" width="44" alt=""> | **NeuralTerm** | `NT-5` | 1.8.1 | Terminal for PowerShell, PowerShell 7, Command Prompt, Git Bash and WSL |
+| <img src="apps/neuralweb/icon.png" width="44" alt=""> | **NeuralWeb** | `NW-1` | 1.8.1 | Chromium-based web browser with an ad and tracker shield and a password manager |
+| <img src="apps/neuralview/icon.png" width="44" alt=""> | **NeuralView** | `VW-3` | 1.8.1 | Image viewer with folder browsing, zoom, lossless JPEG rotation and EXIF details |
+| <img src="apps/neuraldeck/icon.png" width="44" alt=""> | **NeuralDeck** | `DK-0` | 1.8.1 | Launcher and command palette on a global shortcut: apps, folders, files, sums, searches |
+| <img src="apps/neuralpulse/icon.png" width="44" alt=""> | **NeuralPulse** | `PL-2` | 1.8.1 | System monitor: CPU, memory, disk, network and GPU graphs, and the processes |
+| <img src="apps/neuralsnap/icon.png" width="44" alt=""> | **NeuralSnap** | `SN-8` | 1.8.1 | Screenshot tool on a global shortcut: a region, a window or the screen; arrows, text, pixelate, pin |
 
-The series itself is versioned as a whole: **Neural Series 1.8.0, codename "Taksim"**, built on Electron 44.5.1.
+The series itself is versioned as a whole: **Neural Series 1.8.1, codename "Taksim"**, built on Electron 44.5.1.
 See [Versions](#versions) and the [changelog](CHANGELOG.md).
 
 > [!NOTE]
@@ -86,11 +86,11 @@ See [Versions](#versions) and the [changelog](CHANGELOG.md).
 **Requirements:** Windows 10 or 11 (64-bit), about 1.7 GB of disk space. The apps carry their own typefaces and work
 offline; NeuralWeb needs a connection to browse, of course, and to refresh its blocking lists.
 
-1. Download **`Neural-Setup-1.8.0.exe`** from the [latest release](https://github.com/yigitcakmakci/neural-series/releases/latest).
+1. Download **`Neural-Setup-1.8.1.exe`** from the [latest release](https://github.com/yigitcakmakci/neural-series/releases/latest).
 2. Run it. The setup is not code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Choose
    **More info → Run anyway**. You can compare the file's SHA-256 with the one in the release notes first:
    ```powershell
-   Get-FileHash .\Neural-Setup-1.8.0.exe -Algorithm SHA256
+   Get-FileHash .\Neural-Setup-1.8.1.exe -Algorithm SHA256
    ```
 3. Follow the wizard: pick the apps and the folder (default `%USERPROFILE%\Neural`), choose how far the apps may hook
    into Windows, then which apps start with Windows and whether to check for new versions (*Seçenekler*, Options).
@@ -146,13 +146,13 @@ The switches are Turkish, whatever the interface language.
 
 ```powershell
 # install everything silently with the default options
-.\Neural-Setup-1.8.0.exe /sessiz
+.\Neural-Setup-1.8.1.exe /sessiz
 
 # pick apps, options and folder; write a log
-.\Neural-Setup-1.8.0.exe /sessiz /uygulamalar:NeuralWeb,NeuralTerm /secenekler:baslat,web,nt /hedef:D:\Apps\Neural /gunluk:C:\Temp\neural.log
+.\Neural-Setup-1.8.1.exe /sessiz /uygulamalar:NeuralWeb,NeuralTerm /secenekler:baslat,web,nt /hedef:D:\Apps\Neural /gunluk:C:\Temp\neural.log
 
 # install in English, whatever Windows' language (/dil:tr for Turkish)
-.\Neural-Setup-1.8.0.exe /sessiz /dil:en
+.\Neural-Setup-1.8.1.exe /sessiz /dil:en
 
 # uninstall silently (add /veriler to delete settings and personal data too)
 & "$env:USERPROFILE\Neural\Ortak\NeuralKaldir.exe" /kaldir /sessiz
@@ -566,7 +566,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 `build.ps1` restores the exact dependency versions from the lock files (Electron, xterm.js, the typefaces from
 [Fontsource](https://fontsource.org/), the Ghostery ad blocker), stages every app as the setup installs it in
 `out\stage` (with its `fonts\` folder), compiles the helpers and the setup, and writes
-`out\Neural-Setup-1.8.0.exe` together with its SHA-256. Run it with `-SkipNpm` to reuse the existing `node_modules`.
+`out\Neural-Setup-1.8.1.exe` together with its SHA-256. Run it with `-SkipNpm` to reuse the existing `node_modules`.
 
 **On GitHub.** The same build runs on [GitHub Actions](https://github.com/yigitcakmakci/neural-series/actions/workflows/build.yml)
 for every push and pull request, followed by the unit tests; the setup and its release notes are kept with the run
@@ -576,12 +576,14 @@ for 14 days. A version tag also opens a draft release with the setup, its SHA-25
 To try a build without touching your Windows settings, install it in test mode:
 
 ```powershell
-.\out\Neural-Setup-1.8.0.exe /test /hedef:$env:TEMP\neural-test\Neural
+.\out\Neural-Setup-1.8.1.exe /test /hedef:$env:TEMP\neural-test\Neural
 ```
 
 Other tools: `tools\make-icons.ps1` redraws every icon, `node tools\make-fonts-css.js` rewrites the font style sheets
 in `assets\fonts` (which weights and subsets are bundled), and `node_modules\electron\dist\electron.exe docs\src\render.js`
-renders the README images. The tests in `tests\` drive the apps over the DevTools protocol with throwaway profiles.
+renders the README images. The tests in `tests\` drive the apps over the DevTools protocol with throwaway profiles:
+`node tools\run-tests.js` runs them side by side, off screen where Windows allows it and otherwise on the second monitor,
+and `node tools\verify-setup.js` tries a built setup in test mode.
 Build first: the README images and some tests use `out\`.
 
 <a id="versions"></a>
@@ -590,7 +592,8 @@ Build first: the README images and some tests use `out\`.
 
 | Release | Codename | Date | Notes |
 |---|---|---|---|
-| **1.8.0** | **Taksim** | 2026-11-11 | New unit: the NeuralSnap SN-8 screenshot tool, and NeuralDeck's `snap` command |
+| **1.8.1** | **Taksim** | 2027-01-01 | Copying pictures works again in NeuralSnap and NeuralView; NeuralWeb clears a copied password from the clipboard |
+| 1.8.0 | Taksim | 2026-11-11 | New unit: the NeuralSnap SN-8 screenshot tool, and NeuralDeck's `snap` command |
 | 1.7.0 | Moda | 2026-11-11 | New unit: the NeuralPulse PL-2 system monitor, and NeuralDeck's `cpu` command |
 | 1.6.0 | Ortakoy | 2026-11-10 | New versions: a once-a-day check and a notification, with a switch in every app and the setup |
 | 1.5.0 | Beyoglu | 2026-11-06 | English interface: every app, the setup and the uninstaller speak Turkish or English |
@@ -603,17 +606,17 @@ Build first: the README images and some tests use `out\`.
 | 1.0.1 | Neo-Istanbul | 2026-10-22 | Bundled typefaces: the apps no longer load fonts from Google Fonts |
 | 1.0.0 | Neo-Istanbul | 2026-10-22 | First public release: five apps, the setup and uninstaller |
 
-| Unit | Model | 1.0.0 | 1.0.1 | 1.1.0 | 1.1.1 | 1.2.0 | 1.2.1 | 1.3.0 | 1.4.0 | 1.5.0 | 1.6.0 | 1.7.0 | 1.8.0 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| NeuralCalc | `KX-9` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralPad | `NP-7` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralNav | `NV-4` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralTerm | `NT-5` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralWeb | `NW-1` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralView | `VW-3` | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralDeck | `DK-0` | | | | | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralPulse | `PL-2` | | | | | | | | | | | ✔ | ✔ |
-| NeuralSnap | `SN-8` | | | | | | | | | | | | ✔ |
+| Unit | Model | 1.0.0 | 1.0.1 | 1.1.0 | 1.1.1 | 1.2.0 | 1.2.1 | 1.3.0 | 1.4.0 | 1.5.0 | 1.6.0 | 1.7.0 | 1.8.0 | 1.8.1 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| NeuralCalc | `KX-9` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralPad | `NP-7` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralNav | `NV-4` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralTerm | `NT-5` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralWeb | `NW-1` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralView | `VW-3` | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralDeck | `DK-0` | | | | | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralPulse | `PL-2` | | | | | | | | | | | ✔ | ✔ | ✔ |
+| NeuralSnap | `SN-8` | | | | | | | | | | | | ✔ | ✔ |
 
 Version numbers follow [Semantic Versioning](https://semver.org/). Every major and minor release gets a codename from
 the map of Neo-Istanbul; patch releases (1.0.x, 1.1.x, 1.2.x, ...) keep the codename of their line. Details are in the

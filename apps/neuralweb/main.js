@@ -21,6 +21,8 @@ const handoff = shared("handoff").create({ self: "NeuralWeb", shell, t: T });
 app.setAppUserModelId("NeuralWeb.NW1");
 // Tests run against a throwaway profile.
 if (process.env.NEURALWEB_PROFILE) app.setPath("userData", process.env.NEURALWEB_PROFILE);
+// How long a copied password stays on the clipboard (shorter in tests, and only with a test profile).
+const CLIP_CLEAR_MS = (process.env.NEURALWEB_PROFILE && +process.env.NEURALWEB_TEST_CLIP_MS) || 45e3;
 protocol.registerSchemesAsPrivileged([{ scheme: "neural", privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 const CHROME_MAJOR = process.versions.chrome.split(".")[0];
 app.userAgentFallback = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${CHROME_MAJOR}.0.0.0 Safari/537.36`;
@@ -1090,7 +1092,9 @@ function run(w, name, arg) {
     case "findText": if (tab && arg && arg.text) tab.wc.findInPage(String(arg.text), { forward: arg.forward !== false, findNext: !arg.next }); else if (tab) tab.wc.stopFindInPage("clearSelection"); return;
     case "focusPage": if (tab && !tab.error && !tab.crashed) tab.wc.focus(); return;
     case "editUI": if (["undo", "cut", "copy", "paste", "selectAll"].includes(arg)) ui(w)?.[arg](); return;
-    case "pasteGo": return navigate(w, tab, clipboard.readText().trim());
+    case "pasteGo": // the clipboard answers with a promise; the tab may be gone by then
+      clipboard.readText().then((text) => { if (tab && !tab.wc.isDestroyed()) navigate(w, tab, text.trim()); }).catch(() => {});
+      return;
     case "findStop": if (tab) tab.wc.stopFindInPage("keepSelection"); return;
     case "print": if (tab) tab.wc.print(); return;
     case "viewSource": if (tab && /^https?:/i.test(tab.url)) createTab(w, { url: "view-source:" + tab.url, index: w.tabs.indexOf(tab) + 1 }); return;
@@ -1276,8 +1280,9 @@ const pageApi = {
     const l = vault.get(String(id));
     if (!l || !(await vault.verify(hwndOf(ctx.w)))) return false;
     const p = vault.decrypt(l);
-    clipboard.writeText(p);
-    setTimeout(() => { if (clipboard.readText() === p) clipboard.clear(); }, 45e3); // do not leave it on the clipboard
+    await clipboard.writeText(p);
+    // do not leave it on the clipboard, unless something else was copied since
+    setTimeout(async () => { try { if (await clipboard.readText() === p) clipboard.clear(); } catch (e) { /* the clipboard is busy or holds no text */ } }, CLIP_CLEAR_MS);
     return true;
   },
   pwAdd: (ctx, o) => {

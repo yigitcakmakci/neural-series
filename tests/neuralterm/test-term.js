@@ -11,6 +11,8 @@ fs.mkdirSync(OUT, { recursive: true });
 // The installed NeuralTerm; NEURAL_ROOT points at another installation, such as one made with setup /test.
 const EXE = path.join(process.env.NEURAL_ROOT || path.join(process.env.USERPROFILE, "Neural"), "NeuralTerm", "Program", "NeuralTerm.exe");
 const SNAP = path.join(__dirname, "..", "..", "tools", "snap-window.ps1");
+// Only a picture for people: off screen (tools\run-tests.js) there may be none to take.
+const snap = (name) => { try { execFileSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SNAP, "-ProcessName", "NeuralTerm", "-Out", path.join(OUT, name)], { stdio: "pipe" }); } catch (e) { console.log("  [no screenshot] " + name); } };
 const PORT = 9334;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let passed = 0, failed = 0;
@@ -94,7 +96,7 @@ async function connect() {
   await cdp.call("Input.dispatchKeyEvent", { type: "char", text: "\r" });
   r = await run(`return await wait(() => /\\nyapistirildi-42/.test(screenText())) ? (screenText().match(/yapistirildi-42/g) || []).length : screenText().slice(-300);`);
   check(r === 2, "Ctrl+V pastes from the clipboard exactly once (command line + its output)", String(r));
-  execFileSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SNAP, "-ProcessName", "NeuralTerm", "-Out", path.join(OUT, "term-1.png")], { stdio: "pipe" });
+  snap("term-1.png");
 
   console.log("Komut İstemi tab");
   r = await run(`q('#tab-shells').click(); await wait(() => q('.popup')); qa('.popup .mi').find(b => b.textContent.includes('Komut İstemi')).click(); await wait(() => qa('.tab').length === 2 && /neuralterm>/.test(screenText())); return { tabs: qa('.tab').length, text: screenText().slice(0, 300) };`);
@@ -170,7 +172,7 @@ async function connect() {
   await click(pt, 2);
   await sleep(700);
   check(logged().length === 3, "nothing else was opened", JSON.stringify(logged()));
-  execFileSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SNAP, "-ProcessName", "NeuralTerm", "-Out", path.join(OUT, "term-links.png")], { stdio: "pipe" });
+  snap("term-links.png");
 
   console.log("series language");
   const pickFrom = (label) => `qa('.popup .mi').find(b => b.textContent.includes(${JSON.stringify(label)}))`;

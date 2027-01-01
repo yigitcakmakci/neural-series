@@ -4,6 +4,27 @@ All notable changes to Neural Series are listed here. Versions follow [Semantic 
 Every major and minor release carries a codename from the map of Neo-Istanbul; patch releases keep the codename of
 their line.
 
+## 1.8.1 "Taksim" (2027-01-01)
+
+All nine apps are at 1.8.1. Run the new setup over an existing installation; options, settings and personal data are
+kept.
+
+### Fixed
+
+- **NeuralSnap:** a capture never reached the clipboard: copying failed every time with *"clipboard.writeImage is not a
+  function"*, after a capture, with `Ctrl+C` and from a pinned picture. Electron 44 replaced its clipboard functions;
+  NeuralSnap now uses the new ones, and a copy that Windows refuses says so in the interface language.
+- **NeuralView:** `Ctrl+C` (copy the picture) failed for the same reason.
+- **NeuralWeb:** a password copied from the password manager stayed on the clipboard although NeuralWeb says it is
+  cleared after 45 seconds. It is cleared now, unless something else was copied in the meantime. *Paste and go* in the
+  address bar works again too.
+
+### Under the hood
+
+- `tests\shared\test-clipboard.js` tries the real clipboard: the programs run in a Windows window station of their own
+  (`tools\clipbox.cs`), so the test never touches your clipboard or your screen. `tools\run-tests.js` runs the whole
+  suite that way, and `tools\verify-setup.js` tries a setup in test mode.
+
 ## 1.8.0 "Taksim" (2026-11-11)
 
 A new unit joins the series: **NeuralSnap SN-8**, a screenshot tool. All nine apps are at 1.8.0. Run the new setup over

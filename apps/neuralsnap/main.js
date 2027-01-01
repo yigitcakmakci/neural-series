@@ -14,7 +14,7 @@
 // takes the focus), NEURALSNAP_TEST_CLIPBOARD (a PNG file instead of the clipboard), NEURALSNAP_SAVE_DIR (instead of
 // Pictures\NeuralSnap), NEURALSNAP_TEST_SAVE_AS (the answer of the save dialog), NEURAL_TEST_NOTIFY (notifications as
 // JSON lines), NEURAL_ROOT + NEURAL_TEST_LAUNCH (hand-offs as JSON lines).
-const { app, BrowserWindow, ipcMain, screen, Menu, Tray, globalShortcut, clipboard, nativeImage, dialog, shell, Notification } = require("electron");
+const { app, BrowserWindow, ipcMain, screen, Menu, Tray, globalShortcut, clipboard, ClipboardItem, nativeImage, dialog, shell, Notification } = require("electron");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -402,11 +402,12 @@ function finishCapture(o, kind, rect) {
 function imageFromRgba(rgba, w, h) {
   return nativeImage.createFromBitmap(Buffer.from(kit.swapRB(rgba, true).buffer), { width: w, height: h, scaleFactor: 1 });
 }
-function toClipboard(img, png) {
+// Electron's clipboard takes pictures as ClipboardItems (writeImage is gone); rejects when Windows refuses.
+async function toClipboard(png) {
   if (TEST_CLIPBOARD) {
     fs.mkdirSync(path.dirname(TEST_CLIPBOARD), { recursive: true });
-    fs.writeFileSync(TEST_CLIPBOARD, png || img.toPNG());
-  } else clipboard.writeImage(img);
+    fs.writeFileSync(TEST_CLIPBOARD, png);
+  } else await clipboard.write([new ClipboardItem({ "image/png": new Blob([png], { type: "image/png" }) })]);
 }
 // A new file in the capture folder, named after the moment (with " (2)" when that name is taken).
 function saveNew(png, date = new Date()) {
@@ -436,22 +437,24 @@ function notify(title, body, onClick) {
   } catch (e) { /* never in the way */ }
 }
 // A capture is done: clipboard, auto-save, then the editor (or a notification).
-function deliver(shot) {
+async function deliver(shot) {
   const t0 = now();
-  const img = imageFromRgba(shot.rgba, shot.w, shot.h);
-  const png = img.toPNG();
-  let file = null, error = "";
-  try { toClipboard(img, png); } catch (e) { error = e.message; }
+  const png = imageFromRgba(shot.rgba, shot.w, shot.h).toPNG();
+  let file = null, copied = true;
+  const errors = [];
+  const copying = toClipboard(png).catch((e) => { copied = false; errors.push(T("err.copy", { error: e.message })); });
   if (settings.autoSave) {
-    try { file = saveNew(png); } catch (e) { error = T("err.save", { error: e.message }); }
+    try { file = saveNew(png); } catch (e) { errors.push(T("err.save", { error: e.message })); }
   }
+  await copying;
+  const error = errors.join(" ");
   cap.count++;
   log(`delivered ${shot.w}x${shot.h} in ${Math.round(now() - t0)} ms${file ? ": " + path.basename(file) : ""}`);
   const doc = { rgba: shot.rgba, w: shot.w, h: shot.h, file, origin: shot.origin };
   if (settings.openEditor) {
     openInEditor(doc, { error });
   } else {
-    notify(T("notify.copied"), error || (file ? T("toast.saved", { name: path.basename(file) }) : T("notify.copied-only")), () => openInEditor(doc, {}));
+    notify(T(copied ? "notify.copied" : "notify.failed"), error || (file ? T("toast.saved", { name: path.basename(file) }) : T("notify.copied-only")), () => openInEditor(doc, {}));
     if (cap.editorWasVisible) showEditor();
   }
 }
@@ -627,7 +630,7 @@ async function exportAction(kind, id, png, dirty) {
   try {
     switch (kind) {
       case "copy": {
-        toClipboard(nativeImage.createFromBuffer(Buffer.from(png)), Buffer.from(png));
+        await toClipboard(Buffer.from(png));
         return { ok: true, toast: T("toast.copied") };
       }
       case "save": {
@@ -657,7 +660,7 @@ async function exportAction(kind, id, png, dirty) {
       default: return { ok: false };
     }
   } catch (e) {
-    return { ok: false, error: T("err.save", { error: e.message }) };
+    return { ok: false, error: T(kind === "copy" ? "err.copy" : "err.save", { error: e.message }) };
   }
 }
 
@@ -719,7 +722,12 @@ function openPin(png, origin) {
 }
 async function pinAction(p, id) {
   switch (id) {
-    case "copy": toClipboard(nativeImage.createFromBuffer(p.png), p.png); return { ok: true };
+    case "copy":
+      try { await toClipboard(p.png); return { ok: true }; } catch (e) {
+        const error = T("err.copy", { error: e.message });
+        notify("NeuralSnap", error); // a pin has no place for a message
+        return { ok: false, error };
+      }
     case "save": {
       const file = await saveAsDialog(p.win, null);
       if (!file) return { ok: false, canceled: true };

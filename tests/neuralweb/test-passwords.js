@@ -96,7 +96,7 @@ function launch(hello) {
   async function openLogin(origin) {
     await U(`nw.cmd("navigate", ${JSON.stringify(origin + "/login")}); return 1;`);
     const page = await attach(await waitTarget(PORT, (t) => t.url === origin + "/login"));
-    await waitFor(() => page.evaluate(`return document.readyState === "complete";`));
+    await waitFor(() => page.evaluate(`return document.readyState === "complete" && !!document.querySelector("#p");`)); // not the page it replaces
     return page;
   }
   const center = (page, sel) => page.evaluate(`const b = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 };`);
@@ -175,7 +175,7 @@ function launch(hello) {
   await waitFor(() => pui.evaluate(`return document.querySelectorAll(".tab").length === 1;`));
   await pui.evaluate(`nw.cmd("navigate", ${JSON.stringify(SITE + "/login")}); return 1;`);
   const ppage = await attach(await waitTarget(PORT, (t) => t.url === SITE + "/login" && t.id !== page.target.id));
-  await waitFor(() => ppage.evaluate(`return document.readyState === "complete";`));
+  await waitFor(() => ppage.evaluate(`return document.readyState === "complete" && !!document.querySelector("#p");`));
   await submitLogin(ppage, "gizli-hesap", "Gizli-Sifre-1");
   await sleep(1500);
   check(!/kaydedilsin|güncellensin/.test(await overlayText()), "gizli pencerede kaydetme sorulmuyor");

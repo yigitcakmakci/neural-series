@@ -11,6 +11,13 @@ const path = require("path");
 const os = require("os");
 const { spawn, execFileSync } = require("child_process");
 const { sleep, waitTarget, attach } = require("../../tools/cdp");
+// A page just attached may still be replacing its first document: ask until it answers.
+async function attachLoaded(target) {
+  const c = await attach(target);
+  for (let i = 0; i < 100; i++) { try { if (await c.evaluate("return document.readyState === 'complete' && location.href !== 'about:blank';")) break; } catch (e) { /* the context was replaced */ } await sleep(100); }
+  return c;
+}
+const S2 = require("../../tools/test-screen")(); // the second monitor, when there is one
 
 const ROOT = path.join(__dirname, "..", "..");
 const OUT = path.join(os.tmpdir(), "neural-testler", "deck-e2e");
@@ -44,7 +51,7 @@ function start(name, port, { profileSettings, args = [] } = {}) {
   const profile = path.join(OUT, "profile-" + name);
   fs.mkdirSync(profile, { recursive: true });
   if (profileSettings) fs.writeFileSync(path.join(profile, "settings.json"), JSON.stringify(profileSettings));
-  const env = { ...process.env, NEURALDECK_PROFILE: profile, NEURALDECK_TEST_LAUNCH: LAUNCH, NEURAL_ROOT: FAKE, NEURAL_THEME_FILE: THEME, NEURALDECK_KEEP_OPEN: "1", NEURALDECK_TEST_STATS: STATS };
+  const env = { ...process.env, NEURALDECK_PROFILE: profile, NEURALDECK_TEST_LAUNCH: LAUNCH, NEURAL_ROOT: FAKE, NEURAL_THEME_FILE: THEME, NEURALDECK_KEEP_OPEN: "1", NEURALDECK_TEST_STATS: STATS, NEURALDECK_TEST_AT: `${S2.x + 10},${S2.y + 10}` };
   const p = process.env.NEURALDECK_EXE
     ? spawn(process.env.NEURALDECK_EXE, [...args, `--remote-debugging-port=${port}`], { env, stdio: "ignore" })
     : spawn(ELECTRON, [STAGE("NeuralDeck"), ...args, `--remote-debugging-port=${port}`], { env, stdio: "ignore" });
@@ -61,8 +68,8 @@ const PRELUDE = `
 
 (async () => {
   try {
-    const A = start("A", 9371, { profileSettings: { shortcut: SHORTCUT } });
-    const c = await attach(await waitTarget(9371, (t) => /index\.html/.test(t.url), 30000));
+    const A = start("A", 9381, { profileSettings: { shortcut: SHORTCUT } });
+    const c = await attachLoaded(await waitTarget(9381, (t) => /index\.html/.test(t.url), 30000));
     const run = (body) => c.evaluate(PRELUDE + body);
 
     console.log("the panel");
@@ -157,8 +164,8 @@ const PRELUDE = `
     await run("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); await wait(() => q('#settings').hidden); return 1;");
 
     console.log("a shortcut that is taken");
-    start("B", 9372, { profileSettings: { shortcut: "Ctrl+Alt+Shift+F11" } });
-    const b = await attach(await waitTarget(9372, (t) => /index\.html/.test(t.url), 30000));
+    start("B", 9382, { profileSettings: { shortcut: "Ctrl+Alt+Shift+F11" } });
+    const b = await attachLoaded(await waitTarget(9382, (t) => /index\.html/.test(t.url), 30000));
     r = await b.evaluate(PRELUDE + "await wait(() => q('#results .item')); return { st: await deck.state(), warn: q('#warn').hidden ? '' : q('#warn').textContent };");
     check(!r.st.shortcut.ok && /kaydedilemedi/.test(r.warn), "a second copy cannot take the same shortcut and says so", j(r));
     b.close();
@@ -175,8 +182,8 @@ const PRELUDE = `
     c.close();
 
     console.log("defaults and background start");
-    start("C", 9373, { args: ["--arka-plan"] });
-    const d = await attach(await waitTarget(9373, (t) => /index\.html/.test(t.url), 30000));
+    start("C", 9383, { args: ["--arka-plan"] });
+    const d = await attachLoaded(await waitTarget(9383, (t) => /index\.html/.test(t.url), 30000));
     r = await d.evaluate(PRELUDE + "await new Promise(r => setTimeout(r, 800)); return { st: await deck.state() };");
     check(!r.st.visible && r.st.background, "--arka-plan starts without showing the panel", j(r.st));
     check(r.st.shortcut.accel === "Alt+Space", `the default shortcut is Alt+Space (${r.st.shortcut.ok ? "registered" : "taken by another program on this PC"})`, j(r.st.shortcut));
@@ -184,9 +191,9 @@ const PRELUDE = `
 
     console.log("NeuralCalc on the shared engine");
     const calcExe = process.env.NEURALCALC_EXE;
-    const cp = spawn(calcExe || ELECTRON, [...(calcExe ? [] : [STAGE("NeuralCalc")]), `--user-data-dir=${path.join(OUT, "calc-profile")}`, "--remote-debugging-port=9374"], { stdio: "ignore" });
+    const cp = spawn(calcExe || ELECTRON, [...(calcExe ? [] : [STAGE("NeuralCalc")]), `--user-data-dir=${path.join(OUT, "calc-profile")}`, "--remote-debugging-port=9384"], { stdio: "ignore" });
     procs.push(cp);
-    const k = await attach(await waitTarget(9374, () => true, 30000));
+    const k = await attachLoaded(await waitTarget(9384, () => true, 30000));
     r = await k.evaluate(`
       await new Promise(r => setTimeout(r, 1200));
       const press = k => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));

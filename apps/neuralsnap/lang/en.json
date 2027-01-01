@@ -77,6 +77,7 @@
   "notify.failed": "The capture failed",
   "err.grabber-missing": "The screen grabber (sngrab.exe) is missing. Try installing NeuralSnap again.",
   "err.grab-failed": "The screen could not be captured: {error}",
+  "err.copy": "Could not copy to the clipboard: {error}",
   "err.save": "Could not save: {error}",
   "err.no-picture": "There is no picture to export.",
   "err.open": "{name} could not be opened.",

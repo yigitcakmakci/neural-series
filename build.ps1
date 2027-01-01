@@ -84,7 +84,8 @@ $xterm = Join-Path $root 'node_modules\@xterm'
 $webModules = Join-Path $root 'apps\neuralweb\node_modules'
 if (-not (Test-Path $webModules)) { throw "apps\neuralweb\node_modules is missing; run build.ps1 without -SkipNpm" }
 
-if (Test-Path $out) { Remove-Item $out -Recurse -Force }
+# Only what a build makes: anything else in out\ stays, and a folder there that is open in Explorer does not stop it.
+foreach ($old in $stage, $obj, (Join-Path $out 'fonts'), (Join-Path $out 'Neural-Setup-*.exe')) { if (Test-Path $old) { Remove-Item $old -Recurse -Force } }
 New-Item -ItemType Directory -Force $stage, $obj | Out-Null
 # out\fonts holds every bundled typeface; the README images (docs\src) use it too.
 Copy-Fonts "$out\fonts" @('fonts.css', 'editor-fonts.css')

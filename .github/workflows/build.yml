@@ -50,12 +50,12 @@ jobs:
             'tests/neuralterm/test-links.js',
             'tests/neuraldeck/test-commands.js', 'tests/neuralnav/test-ops.js', 'tests/neuralweb/test-store.js',
             'tests/neuralview/test-meta.js', 'tests/neuralpulse/test-sensor.js',
-            'tests/neuralsnap/test-annotate.js'
+            'tests/neuralsnap/test-annotate.js', 'tests/shared/test-clipboard.js --static'
           )
           $failed = @()
           foreach ($t in $tests) {
             Write-Host "::group::$t"
-            node $t
+            node $t.Split(' ')
             if ($LASTEXITCODE -ne 0) { $failed += $t }
             Write-Host "::endgroup::"
           }

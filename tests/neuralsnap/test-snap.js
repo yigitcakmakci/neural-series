@@ -16,6 +16,8 @@ const os = require("os");
 const zlib = require("zlib");
 const { spawn, execFileSync } = require("child_process");
 const { sleep, waitTarget, attach, targets } = require("../../tools/cdp");
+const { decodePng } = require("../../tools/png");
+const S2 = require("../../tools/test-screen")(); // the second monitor, when there is one
 
 const ROOT = path.join(__dirname, "..", "..");
 const APP = path.join(ROOT, "apps", "neuralsnap");
@@ -33,7 +35,7 @@ const CLIP = path.join(OUT, "pano.png");
 const SAVED = path.join(OUT, "Resimler", "NeuralSnap");
 const SAVE_AS = path.join(OUT, "Farklı kayıt.png");
 const BIG = path.join(OUT, "big-screen.png");
-const OVERLAY = "40,40,590,380"; // half the test picture: one CSS pixel is two picture pixels
+const OVERLAY = `${S2.x + 40},${S2.y + 40},590,380`; // half the test picture: one CSS pixel is two picture pixels
 const WINDOWS = [{ x: 100, y: 80, w: 400, h: 300 }, { x: 600, y: 200, w: 500, h: 400 }, { x: 900, y: 500, w: 400, h: 400 }]; // z-order, top first
 const ACCEL = "Ctrl+Alt+Shift+F8", NEW_ACCEL = "Ctrl+Alt+Shift+F7", HELD = "Ctrl+Alt+Shift+F6";
 const FLAGS = ["--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"];
@@ -47,40 +49,6 @@ const savedFiles = () => { try { return fs.readdirSync(SAVED).sort(); } catch (e
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 
 /* ---------- PNG, with zlib only ---------- */
-function decodePng(buf) {
-  if (!buf || buf.length < 8 || buf.readUInt32BE(0) !== 0x89504e47) throw new Error("not a PNG");
-  let p = 8, w = 0, h = 0, depth = 0, type = 0, interlace = 0;
-  const idat = [];
-  while (p < buf.length) {
-    const len = buf.readUInt32BE(p), name = buf.toString("ascii", p + 4, p + 8), data = buf.subarray(p + 8, p + 8 + len);
-    if (name === "IHDR") { w = data.readUInt32BE(0); h = data.readUInt32BE(4); depth = data[8]; type = data[9]; interlace = data[12]; }
-    else if (name === "IDAT") idat.push(data);
-    else if (name === "IEND") break;
-    p += 12 + len;
-  }
-  const ch = { 0: 1, 2: 3, 4: 2, 6: 4 }[type];
-  if (depth !== 8 || !ch || interlace) throw new Error(`PNG kind not handled (depth ${depth}, type ${type}, interlace ${interlace})`);
-  const raw = zlib.inflateSync(Buffer.concat(idat));
-  const stride = w * ch, out = Buffer.alloc(w * h * 4);
-  let prev = Buffer.alloc(stride), cur = Buffer.alloc(stride);
-  for (let y = 0; y < h; y++) {
-    const f = raw[y * (stride + 1)], line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
-    for (let i = 0; i < stride; i++) {
-      const a = i >= ch ? cur[i - ch] : 0, b = prev[i], c = i >= ch ? prev[i - ch] : 0;
-      let v = line[i];
-      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
-      else if (f === 4) { const pp = a + b - c, pa = Math.abs(pp - a), pb = Math.abs(pp - b), pc = Math.abs(pp - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
-      cur[i] = v & 255;
-    }
-    for (let x = 0; x < w; x++) {
-      const o = (y * w + x) * 4, s = x * ch;
-      if (ch >= 3) { out[o] = cur[s]; out[o + 1] = cur[s + 1]; out[o + 2] = cur[s + 2]; out[o + 3] = ch === 4 ? cur[s + 3] : 255; }
-      else { out[o] = out[o + 1] = out[o + 2] = cur[s]; out[o + 3] = ch === 2 ? cur[s + 1] : 255; }
-    }
-    [prev, cur] = [cur, prev];
-  }
-  return { w, h, data: out };
-}
 function encodePng(rgba, w, h) {
   const raw = Buffer.alloc(h * (w * 4 + 1));
   for (let y = 0; y < h; y++) rgba.copy(raw, y * (w * 4 + 1) + 1, y * w * 4, (y + 1) * w * 4);
@@ -124,7 +92,7 @@ function profile(name, settings) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify(settings));
   // a modest editor window, so a test run takes little of the screen
-  fs.writeFileSync(path.join(dir, "window.json"), JSON.stringify({ bounds: { x: 680, y: 60, width: 940, height: 660 }, maximized: false }));
+  fs.writeFileSync(path.join(dir, "window.json"), JSON.stringify({ bounds: { x: S2.x + 680, y: S2.y + 60, width: 940, height: 660 }, maximized: false }));
   return dir;
 }
 function envFor(name, settings, extra = {}) {
@@ -236,7 +204,7 @@ async function shot(c, name) {
     check(s.background && !s.editor && s.visibleWindows === 0, "no window: the editor is not even created, the overlay waits hidden", j({ editor: s.editor, visible: s.visibleWindows }));
     check(s.shortcut.ok && s.shortcut.accel === ACCEL, `the shortcut from the profile's settings.json is registered (${ACCEL})`, j(s.shortcut));
     check(s.grabber.running && s.grabber.pid > 0, "the grabber (sngrab.exe) runs as a child, waiting", j(s.grabber));
-    check(s.overlays.length === 1 && s.overlays[0].test && !s.overlays[0].visible && j(s.overlays[0].bounds) === j({ x: 40, y: 40, width: 590, height: 380 }), "one overlay, the small test window, hidden", j(s.overlays));
+    check(s.overlays.length === 1 && s.overlays[0].test && !s.overlays[0].visible && j(s.overlays[0].bounds) === j({ x: S2.x + 40, y: S2.y + 40, width: 590, height: 380 }), "one overlay, the small test window, hidden", j(s.overlays));
     const grabberPid = s.grabber.pid;
 
     console.log("--cek from a second start");

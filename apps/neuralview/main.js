@@ -2,7 +2,7 @@
 // NeuralView VW-3 desktop shell: a frameless transparent window shaped by the page, the folder of the open image,
 // image bytes and Windows thumbnails through two private protocols, and the file operations (copy, rename, Recycle
 // Bin, saving a rotation, showing the file in NeuralNav).
-const { app, BrowserWindow, ipcMain, dialog, screen, Menu, shell, clipboard, nativeImage, protocol } = require("electron");
+const { app, BrowserWindow, ipcMain, dialog, screen, Menu, shell, clipboard, ClipboardItem, nativeImage, protocol } = require("electron");
 const fs = require("fs");
 const fsp = fs.promises;
 const path = require("path");
@@ -373,7 +373,10 @@ ipcMain.handle("vw:copy-image", async (_e, png) => {
   if (TEST_CLIPBOARD) {
     fs.mkdirSync(TEST_CLIPBOARD, { recursive: true });
     fs.writeFileSync(path.join(TEST_CLIPBOARD, "pano.png"), img.toPNG());
-  } else clipboard.writeImage(img);
+    return { ok: true };
+  }
+  // Electron's clipboard takes pictures as ClipboardItems (writeImage is gone)
+  try { await clipboard.write([new ClipboardItem({ "image/png": new Blob([img.toPNG()], { type: "image/png" }) })]); } catch (e) { return { ok: false, error: T("err.copy-image") }; }
   return { ok: true };
 });
 ipcMain.handle("vw:copy-text", (_e, text) => {
