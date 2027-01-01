@@ -31,6 +31,7 @@ const PROGRAMS = [
   { id: "NeuralPulse", code: "PL-2", what: "prog.pulse", keys: ["pulse", "sistem", "sistem izleyici", "görev yöneticisi", "task manager", "monitor", "bellek", "ram"] },
   { id: "NeuralSnap", code: "SN-8", what: "prog.snap", keys: ["snap", "ekran görüntüsü", "ekran alıntısı", "screenshot", "capture", "yakala"] },
   { id: "NeuralHub", code: "HB-4", what: "prog.hub", keys: ["hub", "pano", "projeler", "proje panosu", "projects", "project hub", "claude"] },
+  { id: "NeuralKarf", code: "KF-1", what: "prog.karf", keys: ["karf", "ses", "sesle çağırma", "konuşma", "wake word", "voice"] },
 ];
 const program = (id) => PROGRAMS.find((p) => p.id === id);
 
@@ -285,7 +286,7 @@ function suggest(input, env) {
   ranked.sort((a, b) => b.s - a.s);
   out.push(...ranked.slice(0, q ? MAX : PROGRAMS.length).map((r) => r.item)); // an empty palette lists every program
   if (q && !looksLikeUrl(q) && !MATH.test(q)) out.push(searchItem(env, q));
-  return out.slice(0, MAX + 2);
+  return out.slice(0, q ? MAX + 2 : PROGRAMS.length);
 }
 
 // What a launch action starts: the program's executable and its arguments, nothing else.

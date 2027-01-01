@@ -94,6 +94,7 @@
   "prog.pulse": "System monitor",
   "prog.snap": "Screenshot tool",
   "prog.hub": "Project hub",
+  "prog.karf": "Wake word for Claude",
   "cmd.cpu.usage": "cpu",
   "cmd.cpu.title": "System load",
   "cmd.cpu.what": "CPU, memory and the busiest processes",

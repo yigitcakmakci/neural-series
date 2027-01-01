@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Neural Series: ten cyberpunk desktop apps for Windows" width="100%">
+  <img src="docs/images/banner.png" alt="Neural Series: eleven cyberpunk desktop apps for Windows" width="100%">
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <b>NeuralCalc KX-9 &nbsp;·&nbsp; NeuralPad NP-7 &nbsp;·&nbsp; NeuralNav NV-4 &nbsp;·&nbsp; NeuralTerm NT-5 &nbsp;·&nbsp; NeuralWeb NW-1 &nbsp;·&nbsp; NeuralView VW-3 &nbsp;·&nbsp; NeuralDeck DK-0 &nbsp;·&nbsp; NeuralPulse PL-2 &nbsp;·&nbsp; NeuralSnap SN-8 &nbsp;·&nbsp; NeuralHub HB-4</b><br>
+  <b>NeuralCalc KX-9 &nbsp;·&nbsp; NeuralPad NP-7 &nbsp;·&nbsp; NeuralNav NV-4 &nbsp;·&nbsp; NeuralTerm NT-5 &nbsp;·&nbsp; NeuralWeb NW-1 &nbsp;·&nbsp; NeuralView VW-3 &nbsp;·&nbsp; NeuralDeck DK-0 &nbsp;·&nbsp; NeuralPulse PL-2 &nbsp;·&nbsp; NeuralSnap SN-8 &nbsp;·&nbsp; NeuralHub HB-4 &nbsp;·&nbsp; NeuralKarf KF-1</b><br>
   <a href="https://github.com/yigitcakmakci/neural-series/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#user-guide">User guide</a> &nbsp;·&nbsp;
@@ -33,7 +33,7 @@
 
 ## `// 01` What is Neural Series?
 
-Neural Series is a family of ten desktop apps for Windows that share one design language: chamfered device frames,
+Neural Series is a family of eleven desktop apps for Windows that share one design language: chamfered device frames,
 a yellow model band with hazard stripes, scanlines, a soft CRT glow and a beam that slowly sweeps the screen. Each app
 carries a model code like a piece of hardware from a fictional maker, Neural Systems.
 
@@ -42,7 +42,8 @@ They are not mock-ups. They are the tools I use every day:
 - **Real apps, real work.** NeuralWeb is my daily browser, NeuralNav can take over from File Explorer, NeuralTerm runs
   PowerShell, Command Prompt, Git Bash and WSL, NeuralPad opens and saves real text files in several encodings, and
   NeuralView pages through the pictures of a folder, NeuralPulse watches the machine, NeuralSnap captures and marks up
-  the screen, NeuralHub keeps my projects in one place, and NeuralDeck starts any of them from a keystroke.
+  the screen, NeuralHub keeps my projects in one place, NeuralKarf lets me talk to Claude by calling a
+  name, and NeuralDeck starts any of them from a keystroke.
 - **At home in Windows.** Every app has its own executable, icon and taskbar identity, its own Start menu entry, and
   optional hooks into Windows: *Open with*, folder context menus, `nt` in the Run box, a registered web browser.
 - **They work together.** A picture you double-click in NeuralNav opens in NeuralView, a path in NeuralTerm's output
@@ -71,12 +72,14 @@ They are not mock-ups. They are the tools I use every day:
 | <img src="apps/neuralpulse/icon.png" width="44" alt=""> | **NeuralPulse** | `PL-2` | 1.9.0 | System monitor: CPU, memory, disk, network and GPU graphs, and the processes |
 | <img src="apps/neuralsnap/icon.png" width="44" alt=""> | **NeuralSnap** | `SN-8` | 1.9.0 | Screenshot tool on a global shortcut: a region, a window or the screen; arrows, text, pixelate, pin |
 | <img src="apps/neuralhub/icon.png" width="44" alt=""> | **NeuralHub** | `HB-4` | 1.9.0 | Project hub for the Claude desktop app: every project in large type, the ones waiting for your answer first, and a box to answer without opening Claude |
+| <img src="apps/neuralkarf/icon.png" width="44" alt=""> | **NeuralKarf** | `KF-1` | 1.9.0 | Wake word for the Claude desktop app: say "Karf" and its voice mode opens, with the speech waves at the top of the screen |
 
 The series itself is versioned as a whole: **Neural Series 1.9.0, codename "Uskudar"**, built on Electron 44.5.1.
 See [Versions](#versions) and the [changelog](CHANGELOG.md).
 
 > [!NOTE]
-> The apps speak **Turkish or English**, one language for the whole series (see [Language](#language)). On a Turkish
+> The apps speak **Turkish or English**, one language for the whole series (see [Language](#language)); only NeuralKarf
+> speaks Turkish alone for now. On a Turkish
 > Windows they start in Turkish, on any other in English. The screenshots show the Turkish interface; where this guide
 > names a label it gives the Turkish one and its English meaning.
 
@@ -116,6 +119,7 @@ offline; NeuralWeb needs a connection to browse, of course, and to refresh its b
 | Start NeuralDeck with Windows (*NeuralDeck: açılışta başlat*, on the options page) | off | The palette waits in the background from sign-in, ready on `Alt+Space` |
 | Start NeuralSnap with Windows (*NeuralSnap: açılışta başlat*, on the options page) | on | NeuralSnap waits in the background from sign-in, ready on `Ctrl+Alt+S` |
 | Start NeuralHub with Windows (*NeuralHub: açılışta başlat*, on the options page) | off | NeuralHub waits in the background from sign-in, ready on `Ctrl+Alt+P` |
+| Start NeuralKarf with Windows (*NeuralKarf: açılışta başlat*, on the options page) | off | NeuralKarf listens for its name from sign-in |
 | Check for new versions (*Yeni sürümleri denetle*, on the options page) | on | Once a day the apps ask GitHub for the latest release and tell you when a new one is out (see [New versions](#updates)) |
 
 **Updating.** Run a newer setup; it finds the existing installation, keeps your options and never touches your
@@ -133,7 +137,7 @@ and personal data).
 | What | Where |
 |---|---|
 | Programs | `%USERPROFILE%\Neural\<App>\Program` (shared runtime in `Neural\Ortak\Electron`) |
-| Settings and personal data | `%APPDATA%\NeuralCalc KX-9`, `%APPDATA%\NeuralPad`, `%APPDATA%\NeuralNav`, `%APPDATA%\NeuralTerm`, `%APPDATA%\NeuralWeb`, `%APPDATA%\NeuralView`, `%APPDATA%\NeuralDeck`, `%APPDATA%\NeuralPulse`, `%APPDATA%\NeuralSnap`, `%APPDATA%\NeuralHub`, and the series' theme, language and update files in `%APPDATA%\NeuralSeries` |
+| Settings and personal data | `%APPDATA%\NeuralCalc KX-9`, `%APPDATA%\NeuralPad`, `%APPDATA%\NeuralNav`, `%APPDATA%\NeuralTerm`, `%APPDATA%\NeuralWeb`, `%APPDATA%\NeuralView`, `%APPDATA%\NeuralDeck`, `%APPDATA%\NeuralPulse`, `%APPDATA%\NeuralSnap`, `%APPDATA%\NeuralHub`, `%APPDATA%\NeuralKarf`, and the series' theme, language and update files in `%APPDATA%\NeuralSeries` |
 | Screenshots | `Pictures\NeuralSnap` (NeuralSnap saves every capture there unless you switch it off) |
 | Shortcuts to those data folders | `%USERPROFILE%\Neural\Veriler` |
 | Uninstaller | `%USERPROFILE%\Neural\Ortak\NeuralKaldir.exe` |
@@ -162,7 +166,7 @@ The switches are Turkish, whatever the interface language.
 
 Options for `/secenekler`: `baslat` (Start menu), `web` (register NeuralWeb), `pad` (NeuralPad in *Open with*),
 `view` (NeuralView in *Open with*), `nt` (NeuralTerm command and menu), `navmenu` (NeuralNav menu), `navvarsayilan` (NeuralNav as default folder opener),
-`izleyici` (Explorer watcher), `deck` (start NeuralDeck with Windows), `snap` (start NeuralSnap with Windows), `hub` (start NeuralHub with Windows), `simge` (Windows icons), `guncelleme` (check for new
+`izleyici` (Explorer watcher), `deck` (start NeuralDeck with Windows), `snap` (start NeuralSnap with Windows), `hub` (start NeuralHub with Windows), `karf` (start NeuralKarf with Windows), `simge` (Windows icons), `guncelleme` (check for new
 versions). Exit code `0` means success.
 
 </details>
@@ -171,9 +175,9 @@ versions). Exit code `0` means success.
 
 ## `// 04` User guide
 
-Every app is a frameless window: drag it by the yellow band, resize it from any edge, and use the small black-and-yellow
+Nearly every app is a frameless window (NeuralKarf lives in the notification area): drag it by the yellow band, resize it from any edge, and use the small black-and-yellow
 buttons on the right of the band to minimize, maximize or close. Each app remembers its window position. NeuralPad,
-NeuralNav, NeuralTerm, NeuralWeb, NeuralView, NeuralPulse, NeuralSnap and NeuralHub come with four color themes (NeuralDeck follows them): **Neon**, **Buz** (Ice), **Alarm** and **Gündüz** (Daylight).
+NeuralNav, NeuralTerm, NeuralWeb, NeuralView, NeuralPulse, NeuralSnap and NeuralHub come with four color themes (NeuralDeck and NeuralKarf follow them): **Neon**, **Buz** (Ice), **Alarm** and **Gündüz** (Daylight).
 
 **One theme for the series.** Pick a theme in any of these apps and the others switch to it within a moment;
 apps that are closed start with it next time. Each app has a *"Temayı seriyle eşitle"* (follow the series theme)
@@ -560,11 +564,35 @@ start it with Windows (off by default). NeuralHub is not made or endorsed by Ant
 
 </details>
 
+### <img src="apps/neuralkarf/icon.png" width="28" alt=""> NeuralKarf `KF-1`
+
+<p align="center"><img src="docs/images/screenshots/neuralkarf.png" alt="NeuralKarf KF-1: the indicator while you speak, and while Claude speaks" width="70%"></p>
+
+A wake word for the [Claude](https://claude.com/download) desktop app, which has a voice mode but no name to call. Say
+**"Karf"** and voice mode opens in a new chat without Claude's window coming up; a small device at the top of the main
+screen shows the speech waves, cyan while you speak and yellow while Claude does. The cross on it, or *Konuşmayı bitir* in
+the tray menu, ends the conversation.
+
+- **It learns your voice.** The first start asks you to say "Karf" five times, and only what sounds like those recordings
+  opens anything. Quiet speech is raised first, and calls that led to a real conversation are learned too.
+- **With your computer, if you want.** When the Claude app's Code tab has a session named "Karf", that session's voice call
+  opens instead of a chat. It works in its own folder with the permissions you gave it; questions about permissions are
+  answered on the screen, in Claude.
+- **The tray menu:** *Dinle* (listen, on or off), *Sesimi tanıt…* (teach my voice again), *Duyarlılık* (sensitivity: stricter
+  when it opens by mistake, looser when it does not hear you), *Bilgisayarıma erişsin* (use the "Karf" session),
+  *Windows ile başlat* (start with Windows).
+
+It needs the Claude desktop app and Windows' English (UK or US) speech recognition, which hears the sounds of the word; it
+listens to Windows' default microphone. Its menus and messages are in Turkish only. There is no official way to open
+voice mode from outside, so it sends Claude's own shortcut (`Alt+Shift+V`) while Claude's window is in front for a moment,
+fully transparent, and then gives the front back to your program. A Claude update may change that, and then
+NeuralKarf stops opening until it is adapted. NeuralKarf is not made or endorsed by Anthropic.
+
 <a id="under-the-hood"></a>
 
 ## `// 05` Under the hood
 
-- **One runtime, ten identities.** All apps run on one copy of Electron 44.5.1 in `Neural\Ortak\Electron`; each app
+- **One runtime, ten identities.** All apps but NeuralKarf, a small C# program of its own, run on one copy of Electron 44.5.1 in `Neural\Ortak\Electron`; each app
   folder holds NTFS hard links to it, so the runtime takes disk space once. Every app gets its own copy of
   `electron.exe` with its own icon, name and version written in through the Windows resource API, and its own
   AppUserModelID, so the taskbar groups and pins it as a separate program.
@@ -586,7 +614,7 @@ start it with Windows (off by default). NeuralHub is not made or endorsed by Ant
 ```text
 neural-series/
 ├─ .github/workflows/    the build on GitHub Actions (every push; draft releases for version tags)
-├─ apps/                 the ten apps (Electron main and renderer code, C# helpers, icons)
+├─ apps/                 the eleven apps (Electron main and renderer code, C# helpers, icons)
 │  ├─ neuralcalc/        KX-9
 │  ├─ neuralpad/         NP-7
 │  ├─ neuralnav/         NV-4
@@ -597,6 +625,7 @@ neural-series/
 │  ├─ neuralpulse/       PL-2
 │  ├─ neuralsnap/        SN-8
 │  ├─ neuralhub/         HB-4
+│  ├─ neuralkarf/        KF-1 (C#, WPF)
 │  └─ shared/            code the apps share (theme, language, hand-offs, update check, NeuralCalc's engine)
 ├─ installer/src/        setup and uninstaller (C#)
 ├─ assets/windows-icons/ optional icon set for This PC, Recycle Bin, Network, user folder
@@ -648,7 +677,7 @@ Build first: the README images and some tests use `out\`.
 
 | Release | Codename | Date | Notes |
 |---|---|---|---|
-| **1.9.0** | **Uskudar** | 2027-01-01 | New unit: the NeuralHub HB-4 project hub for the Claude desktop app |
+| **1.9.0** | **Uskudar** | 2027-01-01 | Two new units for the Claude desktop app: the NeuralHub HB-4 project hub and the NeuralKarf KF-1 wake word |
 | 1.8.1 | Taksim | 2027-01-01 | Copying pictures works again in NeuralSnap and NeuralView; NeuralWeb clears a copied password from the clipboard |
 | 1.8.0 | Taksim | 2026-11-11 | New unit: the NeuralSnap SN-8 screenshot tool, and NeuralDeck's `snap` command |
 | 1.7.0 | Moda | 2026-11-11 | New unit: the NeuralPulse PL-2 system monitor, and NeuralDeck's `cpu` command |
@@ -675,6 +704,7 @@ Build first: the README images and some tests use `out\`.
 | NeuralPulse | `PL-2` | | | | | | | | | | | ✔ | ✔ | ✔ | ✔ |
 | NeuralSnap | `SN-8` | | | | | | | | | | | | ✔ | ✔ | ✔ |
 | NeuralHub | `HB-4` | | | | | | | | | | | | | | ✔ |
+| NeuralKarf | `KF-1` | | | | | | | | | | | | | | ✔ |
 
 Version numbers follow [Semantic Versioning](https://semver.org/). Every major and minor release gets a codename from
 the map of Neo-Istanbul; patch releases (1.0.x, 1.1.x, 1.2.x, ...) keep the codename of their line. Details are in the
@@ -688,8 +718,8 @@ the map of Neo-Istanbul; patch releases (1.0.x, 1.1.x, 1.2.x, ...) keep the code
 - **The update check** is the one request the apps make by themselves: at most once a day, one app asks
   `api.github.com` for the series' latest release, with a generic User-Agent and nothing about you or your PC. GitHub
   sees the request's IP address, as with any visit. Switch it off in the setup or in any app (*Check for new versions*);
-  then NeuralCalc, NeuralPad, NeuralNav, NeuralTerm, NeuralView, NeuralDeck, NeuralPulse and NeuralSnap connect to
-  nothing at all, and NeuralHub to nothing until you send a request. NeuralPulse reads the process list and the performance counters on your PC only.
+  then NeuralCalc, NeuralPad, NeuralNav, NeuralTerm, NeuralView, NeuralDeck, NeuralPulse, NeuralSnap and NeuralKarf
+  connect to nothing at all, and NeuralHub to nothing until you send a request. NeuralPulse reads the process list and the performance counters on your PC only.
 - NeuralSnap's screenshots stay on your PC: they go to the clipboard and, unless you switch it off, to
   `Pictures\NeuralSnap`. The frozen screen it shows while you select is held in memory and never kept on disk.
 - NeuralHub reads, on your PC only, the chat records of the Claude desktop app (title, folder, time, the summary of the
@@ -697,6 +727,10 @@ the map of Neo-Istanbul; patch releases (1.0.x, 1.1.x, 1.2.x, ...) keep the code
   app's files. A request you send goes to Claude through Claude Code, under your own sign-in there, together with what
   Claude reads in that folder and, when you carry on a chat, that chat; nothing is sent before you press send. The
   requests and answers are kept in `%APPDATA%\NeuralHub` and, as with any Claude Code chat, in `%USERPROFILE%\.claude`.
+- NeuralKarf listens to the microphone while it runs (Windows shows that in the taskbar), and recognizes on your PC only.
+  No sound is stored or sent: `%APPDATA%\NeuralKarf` holds a numeric summary of how you say "Karf" and a log of when it
+  was called and how well that matched. Once voice mode is open, the conversation is between you and Claude. To find a
+  session named "Karf" it reads the titles in the Claude app's session records.
 - The typefaces are bundled with the apps, so no font is ever fetched from the internet. NeuralView reads your pictures
   and their EXIF data on your PC only. The series' theme, language and update state are small local files in
   `%APPDATA%\NeuralSeries`.

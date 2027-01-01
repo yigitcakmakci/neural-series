@@ -94,6 +94,7 @@
   "prog.pulse": "Sistem izleyici",
   "prog.snap": "Ekran görüntüsü aracı",
   "prog.hub": "Proje panosu",
+  "prog.karf": "Claude'u sesle çağırma",
   "cmd.cpu.usage": "cpu",
   "cmd.cpu.title": "Sistem yükü",
   "cmd.cpu.what": "CPU, bellek ve en çok kaynak kullanan süreçler",

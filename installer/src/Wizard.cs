@@ -27,7 +27,7 @@ namespace NeuralSetup
         readonly List<Item> items = new List<Item>();
         readonly Dictionary<string, NCheck> appChecks = new Dictionary<string, NCheck>();
         readonly List<string> logLines = new List<string>();
-        NCheck cStart, cPad, cTerm, cWeb, cView, cDeck, cSnap, cHub, cNavMenu, cNavDefault, cNavWatch, cIcons, cOpenWeb, cRemoveData, cUpdate;
+        NCheck cStart, cPad, cTerm, cWeb, cView, cDeck, cSnap, cHub, cKarf, cNavMenu, cNavDefault, cNavWatch, cIcons, cOpenWeb, cRemoveData, cUpdate;
         PathBox pathBox;
         NProgress bar;
         LogView logView;
@@ -147,7 +147,7 @@ namespace NeuralSetup
         void ReadExtras()
         {
             if (cUpdate == null) return;
-            o.UpdateCheck = cUpdate.Checked; o.DeckAutostart = cDeck.Checked; o.SnapAutostart = cSnap.Checked; o.HubAutostart = cHub.Checked;
+            o.UpdateCheck = cUpdate.Checked; o.DeckAutostart = cDeck.Checked; o.SnapAutostart = cSnap.Checked; o.HubAutostart = cHub.Checked; o.KarfAutostart = cKarf.Checked;
         }
         bool CheckTarget()
         {
@@ -182,7 +182,7 @@ namespace NeuralSetup
         {
             if (payload == null) return 0;
             long runtime = payload.SizeOf("electron/"), exe = payload.SizeOf("base/");
-            return runtime + o.Apps.Sum(a => exe + payload.SizeOf("apps/" + a + "/"));
+            return runtime + o.Apps.Sum(a => (Apps.Get(a).Native ? 0 : exe) + payload.SizeOf("apps/" + a + "/"));
         }
         static string Size(long b)
         {
@@ -255,7 +255,7 @@ namespace NeuralSetup
             items.Clear();
             foreach (Control c in f.Screen.Controls.Cast<Control>().ToList()) { f.Screen.Controls.Remove(c); c.Dispose(); }
             appChecks.Clear();
-            cStart = cPad = cTerm = cWeb = cView = cDeck = cSnap = cHub = cNavMenu = cNavDefault = cNavWatch = cIcons = cOpenWeb = cRemoveData = cUpdate = null;
+            cStart = cPad = cTerm = cWeb = cView = cDeck = cSnap = cHub = cKarf = cNavMenu = cNavDefault = cNavWatch = cIcons = cOpenWeb = cRemoveData = cUpdate = null;
             pathBox = null; bar = null; logView = null;
             X = T.P(36); Y = T.P(30); W = f.Screen.Width - T.P(72);
             f.Back.Visible = false; f.Next.Visible = true; f.Next.Enabled = true; f.Next.Danger = false; f.Next.Primary = true;
@@ -363,7 +363,7 @@ namespace NeuralSetup
             f.Next.Text = L.Next;
             Title(L.AppsTitle);
             Lead(L.AppsLead);
-            // The apps in two columns (ten fill five rows of one-line summaries; the space they need is in the status bar,
+            // The apps in two columns (eleven fill six rows of one-line summaries, close together; the space they need is in the status bar,
             // as most of it is the runtime they share).
             const int cols = 2;
             int gap = T.P(12), colW = (W - gap * (cols - 1)) / cols, rowH = 0, n = Apps.All.Length;
@@ -375,7 +375,7 @@ namespace NeuralSetup
                 c.Changed += delegate { UpdateNeedStatus(); };
                 appChecks[a.Id] = c;
                 rowH = Math.Max(rowH, c.Height);
-                if (col == cols - 1 || i == n - 1) { Y += rowH + T.P(8); rowH = 0; }
+                if (col == cols - 1 || i == n - 1) { Y += rowH + T.P(5); rowH = 0; }
             }
             Y += T.P(6);
             Label(L.AppsFolder);
@@ -397,7 +397,6 @@ namespace NeuralSetup
             pathBox.Box.TextChanged += delegate { UpdateNeedStatus(); };
             f.Screen.Controls.Add(pathBox);
             Y += pathBox.Height + T.P(10);
-            Note(L.AppsNote);
             UpdateNeedStatus();
         }
         void UpdateNeedStatus()
@@ -450,14 +449,16 @@ namespace NeuralSetup
             Title(L.ExtrasTitle);
             Lead(L.ExtrasLead);
             int colW = (W - T.P(14)) / 2, x1 = X, x2 = X + colW + T.P(14);
-            bool deck = o.Apps.Contains("NeuralDeck"), snap = o.Apps.Contains("NeuralSnap"), hub = o.Apps.Contains("NeuralHub");
+            bool deck = o.Apps.Contains("NeuralDeck"), snap = o.Apps.Contains("NeuralSnap"), hub = o.Apps.Contains("NeuralHub"), karf = o.Apps.Contains("NeuralKarf");
             cDeck = Check(L.OptDeck, L.OptDeckSub, deck && o.DeckAutostart, x1, Y, colW);
             cSnap = Check(L.OptSnap, L.OptSnapSub, snap && o.SnapAutostart, x2, Y, colW);
             Y += Math.Max(cDeck.Height, cSnap.Height) + T.P(10);
             cHub = Check(L.OptHub, L.OptHubSub, hub && o.HubAutostart, x1, Y, colW);
-            cUpdate = Check(L.OptUpdate, L.OptUpdateSub, o.UpdateCheck, x2, Y, colW);
-            Y += Math.Max(cHub.Height, cUpdate.Height) + T.P(10);
-            cDeck.Enabled = deck; cSnap.Enabled = snap; cHub.Enabled = hub;
+            cKarf = Check(L.OptKarf, L.OptKarfSub, karf && o.KarfAutostart, x2, Y, colW);
+            Y += Math.Max(cHub.Height, cKarf.Height) + T.P(10);
+            cUpdate = Check(L.OptUpdate, L.OptUpdateSub, o.UpdateCheck, x1, Y, colW);
+            Y += cUpdate.Height + T.P(10);
+            cDeck.Enabled = deck; cSnap.Enabled = snap; cHub.Enabled = hub; cKarf.Enabled = karf;
         }
 
         void BuildWork(bool uninstall)

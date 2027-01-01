@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Sahte Claude (Karf denemesi)</title>
+<body style="background:#ff00ff;margin:0"><script>
+const { ipcRenderer } = require("electron"), log = (s) => ipcRenderer.send("log", s);
+const broken = new URLSearchParams(location.search).get("broken") === "1";
+let voice = null, pageReady = true;
+ipcRenderer.on("new-chat", () => { pageReady = false; setTimeout(() => { pageReady = true; log("new chat ready"); }, 700); });
+addEventListener("keydown", async (e) => {
+  if (["Alt", "Shift", "Control"].includes(e.key)) return;
+  if (!(e.altKey && e.shiftKey && e.code === "KeyV")) { log("STRAY KEY " + e.code); return; }
+  e.preventDefault();
+  if (!pageReady || broken) { log("shortcut, no effect"); return; }
+  if (voice) { clearInterval(voice.timer); voice.stream.getTracks().forEach((t) => t.stop()); voice.ctx.close(); voice = null; log("VOICE OFF"); return; }
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), ctx = new AudioContext(), an = ctx.createAnalyser();
+  ctx.createMediaStreamSource(stream).connect(an);
+  const buf = new Float32Array(an.fftSize); let last = performance.now();
+  voice = { stream, ctx, timer: setInterval(() => {
+    an.getFloatTimeDomainData(buf); const now = performance.now();
+    log(`voice hidden=${document.hidden} sound=${buf.some((v) => v !== 0)} every=${Math.round(now - last)}ms audio=${ctx.state}`); last = now; }, 500) };
+  log("VOICE ON");
+});
+</script>

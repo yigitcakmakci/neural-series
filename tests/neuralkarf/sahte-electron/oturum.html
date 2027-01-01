@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Karf (sahte oturum)</title>
+<body style="background:#ff00ff;margin:0"><button>Ekle</button> <button>Dikte et</button> <span id="seat"></span><script>
+// A Code session: no shortcut, the call has a button, which shows a moment after the page.
+const { ipcRenderer } = require("electron"), log = (s) => ipcRenderer.send("log", s), seat = document.getElementById("seat");
+const broken = new URLSearchParams(location.search).get("broken") === "1";
+log("session page " + location.pathname.split("/").pop());
+addEventListener("keydown", (e) => { if (!["Alt", "Shift", "Control"].includes(e.key)) log("STRAY KEY " + e.code); });
+const put = (name, f) => { seat.innerHTML = ""; const b = document.createElement("button"); b.textContent = name; b.onclick = f; seat.append(b); };
+const idle = () => put("Claude ile konuş", async () => {
+  log(`call button pressed, user activation=${navigator.userActivation.isActive} hidden=${document.hidden} focus=${document.hasFocus()}`);
+  if (broken) return;
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); log("VOICE ON");
+  const t = setInterval(() => log(`voice hidden=${document.hidden} sound=true`), 500);
+  put("Aramayı bitir", () => { clearInterval(t); stream.getTracks().forEach((x) => x.stop()); log("VOICE OFF"); idle(); });
+});
+setTimeout(idle, 800);
+</script>

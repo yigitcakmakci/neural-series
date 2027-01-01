@@ -43,6 +43,7 @@ function readPackage(exe) {
   }
   return { sha: crypto.createHash("sha256").update(b).digest("hex").toUpperCase(), files, apps: [...new Set([...files.keys()].filter((f) => f.startsWith("apps/")).map((f) => f.split("/")[1]))] };
 }
+const NATIVE = new Set(["NeuralKarf"]); // programs of their own, without the Electron runtime
 const sameFile = (file, want) => { try { const b = fs.readFileSync(file); return b.length === want.size && zlib.crc32(b) === want.crc; } catch (e) { return false; } };
 
 function compare(pack, root, version) {
@@ -57,8 +58,8 @@ function compare(pack, root, version) {
       const shared = path.join(root, "Ortak", "Electron", ...rest);
       if (!sameFile(shared, want)) { bad.push(name); continue; }
       const ino = fs.statSync(shared, { bigint: true }).ino;
-      for (const a of pack.apps) { links++; try { if (fs.statSync(path.join(root, a, "Program", ...rest), { bigint: true }).ino !== ino) bad.push(`${a}: ${name} is not linked`); } catch (e) { bad.push(`${a}: ${name} is missing`); } }
-    } else if (top === "apps") { own++; if (!sameFile(path.join(root, rest[0], "Program", "resources", "app", ...rest.slice(1)), want)) bad.push(name); }
+      for (const a of pack.apps.filter((x) => !NATIVE.has(x))) { links++; try { if (fs.statSync(path.join(root, a, "Program", ...rest), { bigint: true }).ino !== ino) bad.push(`${a}: ${name} is not linked`); } catch (e) { bad.push(`${a}: ${name} is missing`); } }
+    } else if (top === "apps") { own++; if (!sameFile(path.join(root, rest[0], "Program", ...(NATIVE.has(rest[0]) ? [] : ["resources", "app"]), ...rest.slice(1)), want)) bad.push(name); }
     else if (top === "simgeler") { own++; if (!sameFile(path.join(root, "Simgeler", ...rest), want)) bad.push(name); }
   }
   check(!bad.length, `every file is the package's (${own} files, ${links} links to the shared runtime)`, bad.slice(0, 5).join(", "));
@@ -101,10 +102,10 @@ async function suites(files, env) {
   check(!exes.length, "every program's exe carries the version", exes.join(", "));
   const links = walk(path.join(root, "_test", "Baslat")).filter((f) => f.endsWith(".lnk"));
   check(links.length === pack.apps.length, `${links.length} Start menu shortcuts`, links.join(", "));
-  check(/NeuralSnap\.exe" --arka-plan$/.test(regValue(RUN, "NeuralSnap") || "") && line("NeuralSnapBaslangic") === "1" && !regValue(RUN, "NeuralDeck") && !regValue(RUN, "NeuralHub") && line("NeuralHubBaslangic") === "0", "NeuralSnap starts with Windows by default, NeuralDeck and NeuralHub do not");
+  check(/NeuralSnap\.exe" --arka-plan$/.test(regValue(RUN, "NeuralSnap") || "") && line("NeuralSnapBaslangic") === "1" && !regValue(RUN, "NeuralDeck") && !regValue(RUN, "NeuralHub") && line("NeuralHubBaslangic") === "0" && !regValue(RUN, "NeuralKarf") && line("NeuralKarfBaslangic") === "0", "NeuralSnap starts with Windows by default, NeuralDeck, NeuralHub and NeuralKarf do not");
   const env = { NEURAL_ROOT: root, NEURAL_THEME_FILE: path.join(BOX, "theme.json") };
   await suites(["neuralnav/test-nav", "neuralterm/test-term"], env);
-  check(run(SETUP, ["/sessiz", "/test", `/hedef:${root}`, "/secenekler:baslat,pad,navmenu,nt,web,view,hub,guncelleme"]) === 0 && !regValue(RUN, "NeuralSnap") && /NeuralHub\.exe" --arka-plan$/.test(regValue(RUN, "NeuralHub") || ""), "switching an option off removes its sign-in entry, switching NeuralHub's on adds one");
+  check(run(SETUP, ["/sessiz", "/test", `/hedef:${root}`, "/secenekler:baslat,pad,navmenu,nt,web,view,hub,karf,guncelleme"]) === 0 && !regValue(RUN, "NeuralSnap") && /NeuralHub\.exe" --arka-plan$/.test(regValue(RUN, "NeuralHub") || "") && /NeuralKarf\.exe" --arka-plan$/.test(regValue(RUN, "NeuralKarf") || ""), "switching an option off removes its sign-in entry, switching NeuralHub's and NeuralKarf's on adds one each");
   await uninstall(root);
 
   if (FROM) {

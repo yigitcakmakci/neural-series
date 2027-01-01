@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Builds the ten Neural programs and the Windows setup from a clean clone.
+  Builds the eleven Neural programs and the Windows setup from a clean clone.
 
 .DESCRIPTION
   1. npm ci       Electron, xterm.js, the bundled typefaces (@fontsource) and NeuralWeb's ad blocker, at the
@@ -175,6 +175,16 @@ Invoke-Csc @('/target:exe', '/platform:x64', "/out:$snap\sngrab.exe", "$apps\neu
 $hub = "$stage\apps\NeuralHub"
 Copy-Files "$apps\neuralhub" $hub @('index.html', 'styles.css', 'app.js', 'data.js', 'claude.js', 'talks.js', 'demo.js', 'main.js', 'preload.js', 'package.json', 'icon.png', 'neuralhub.ico')
 Copy-Fonts "$hub\fonts" @('fonts.css')
+
+# NeuralKarf KF-1: no Electron but one C# program (WPF, Windows' speech recognizer), with its typeface beside it
+$karf = "$stage\apps\NeuralKarf"
+Copy-Files "$apps\neuralkarf" $karf @('neuralkarf.ico')
+Copy-Files "$apps\neuralkarf\yazi" "$karf\yazi" @('karf-petch-600.ttf', 'karf-petch-700.ttf', 'karf-petch-ek-600.ttf', 'karf-petch-ek-700.ttf', 'OFL.txt')
+[IO.File]::WriteAllText("$obj\KarfVersion.cs", "[assembly: System.Reflection.AssemblyVersion(""$version.0"")] [assembly: System.Reflection.AssemblyFileVersion(""$version.0"")]", (New-Object Text.UTF8Encoding($false)))
+Invoke-Csc (@('/target:winexe', '/platform:x64', '/codepage:65001', "/out:$karf\NeuralKarf.exe", "/win32icon:$apps\neuralkarf\neuralkarf.ico", "/win32manifest:$apps\neuralkarf\app.manifest") +
+  @('WindowsBase', 'PresentationCore', 'PresentationFramework', 'System.Speech', 'UIAutomationClient', 'UIAutomationTypes' | ForEach-Object { "/r:$fw\WPF\$_.dll" }) +
+  @('System.Xaml', 'System.Drawing', 'System.Windows.Forms', 'System.Core', 'System.Web.Extensions' | ForEach-Object { "/r:$_.dll" }) +
+  @('Program', 'Dinleyici', 'Mikrofon', 'Yukselt', 'Ses', 'Claude', 'Arama', 'Perde', 'Gosterge' | ForEach-Object { "$apps\neuralkarf\$_.cs" }) + "$obj\KarfVersion.cs")
 
 # The series theme module, next to the main.js of every program that follows the series theme (NeuralCalc has none)
 foreach ($a in 'NeuralPad', 'NeuralNav', 'NeuralTerm', 'NeuralWeb', 'NeuralView', 'NeuralDeck', 'NeuralPulse', 'NeuralSnap', 'NeuralHub') { Copy-Item "$apps\shared\theme-sync.js" "$stage\apps\$a\theme-sync.js" }

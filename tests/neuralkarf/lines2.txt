@@ -1,0 +1,97 @@
+﻿1.0|1.0|E00|Karf
+0.92|0.96|E01|Karf
+1.08|1.05|E02|Karf
+0.95|1.08|E03|Karf
+1.05|0.93|E04|Karf
+0.8|1.1|Q00|Karf
+0.8|1.1|Q01|Karf!
+0.8|1.1|Q02|Hey Karf
+0.8|1.1|Q03|Karf, bana bakar mısın?
+0.8|1.1|Q04|Selam Karf
+0.8|1.1|Q05|Karf, müzik aç
+0.9|0.9|Q06|Karf
+0.9|0.9|Q07|Karf!
+0.9|0.9|Q08|Hey Karf
+0.9|0.9|Q09|Karf, bana bakar mısın?
+0.9|0.9|Q10|Selam Karf
+0.9|0.9|Q11|Karf, müzik aç
+1.12|1.1|Q12|Karf
+1.12|1.1|Q13|Karf!
+1.12|1.1|Q14|Hey Karf
+1.12|1.1|Q15|Karf, bana bakar mısın?
+1.12|1.1|Q16|Selam Karf
+1.12|1.1|Q17|Karf, müzik aç
+1.18|0.95|Q18|Karf
+1.18|0.95|Q19|Karf!
+1.18|0.95|Q20|Hey Karf
+1.18|0.95|Q21|Karf, bana bakar mısın?
+1.18|0.95|Q22|Selam Karf
+1.18|0.95|Q23|Karf, müzik aç
+1.0|1.12|Q24|Karf
+1.0|1.12|Q25|Karf!
+1.0|1.12|Q26|Hey Karf
+1.0|1.12|Q27|Karf, bana bakar mısın?
+1.0|1.12|Q28|Selam Karf
+1.0|1.12|Q29|Karf, müzik aç
+1.3|1.0|Q30|Karf
+1.3|1.0|Q31|Karf!
+1.3|1.0|Q32|Hey Karf
+1.3|1.0|Q33|Karf, bana bakar mısın?
+1.3|1.0|Q34|Selam Karf
+1.3|1.0|Q35|Karf, müzik aç
+1.0|1.0|N00|harf
+1.0|1.0|N01|zarf
+1.0|1.0|N02|kar
+1.0|1.0|N03|kart
+1.0|1.0|N04|kalk
+1.0|1.0|N05|taraf
+1.0|1.0|N06|kafa
+1.0|1.0|N07|karşı
+1.0|1.0|N08|kap
+1.0|1.0|N09|çarp
+1.0|1.0|N10|şarj
+1.0|1.0|N11|sarf
+1.0|1.0|N12|fark
+1.0|1.0|N13|park
+1.0|1.0|N14|kalp
+1.0|1.0|N15|kârlı
+1.0|1.0|N16|karı
+1.0|1.0|N17|karga
+1.0|1.0|N18|kaf
+1.0|1.0|N19|garp
+1.0|1.0|N20|tarz
+1.0|1.0|N21|kırk
+1.0|1.0|N22|kurt
+1.0|1.0|N23|Karl
+1.0|1.0|N24|kaç
+1.0|1.0|N25|kalıp
+1.0|1.0|N26|karar
+1.0|1.0|N27|kahve
+1.0|1.0|N28|Bugün hava çok güzel, dışarı çıkalım mı?
+1.0|1.0|N29|Zarfı masanın üstüne koydum.
+1.0|1.0|N30|Bu harf yanlış yazılmış.
+1.0|1.0|N31|Kar yağıyor, kartopu oynayalım.
+1.0|1.0|N32|Kartımı evde unuttum.
+1.0|1.0|N33|Öbür tarafa geçelim.
+1.0|1.0|N34|Fark etmez, sen seç.
+1.0|1.0|N35|Arabayı park ettim.
+1.0|1.0|N36|Kafam çok karıştı.
+1.0|1.0|N37|Telefonun şarjı bitti.
+1.0|1.0|N38|Karşıdan karşıya geçerken dikkat et.
+1.0|1.0|N39|Akşam ne yemek yapalım?
+1.0|1.0|N40|Toplantı saat üçte başlayacak.
+1.0|1.0|N41|Kalk gidelim artık, geç kaldık.
+1.0|1.0|N42|Şarkının sözleri çok güzel.
+1.0|1.0|N43|Bence bu film çok uzun.
+1.0|1.0|N44|Oyunu kapatıp yatacağım.
+1.0|1.0|N45|Mikrofonum çalışıyor mu, beni duyuyor musunuz?
+1.0|1.0|N46|Karar vermek zor.
+1.0|1.0|N47|Alfabenin ilk harfi nedir?
+1.0|1.0|N48|Sarf malzemeleri bitmiş.
+1.0|1.0|N49|Bilgisayarı yeniden başlatmam lazım.
+1.0|1.0|N50|Yarın sabah erkenden kalkmam gerekiyor.
+1.0|1.0|N51|Kahve içer misin?
+1.0|1.0|N52|Karnım acıktı.
+1.0|1.0|N53|Kargo bugün gelecekmiş.
+1.0|1.0|N54|Kaptan, rakip arkadan geliyor.
+1.0|1.0|N55|Hafta sonu kampa gidiyoruz.

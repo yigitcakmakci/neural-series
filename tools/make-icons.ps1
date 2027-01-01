@@ -141,6 +141,14 @@ $apps = [ordered]@{
     & $stroke $cyanC 12 @(172, 172, 146, 146) $false
     & $rect $Y 102 102 52 52
   }
+  'neuralkarf' = {   # wake word: a speech wave, yellow in the middle
+    & $rect $C 52 108 18 40
+    & $rect $C 82 82 18 92
+    & $rect $Y 112 58 18 140
+    & $rect $Y 142 90 18 76
+    & $rect $C 172 74 18 108
+    & $rect $C 198 110 18 36
+  }
 }
 foreach ($name in $apps.Keys) { Save-Icon (Join-Path $Root "apps\$name\$name.ico") $apps[$name] (Join-Path $Root "apps\$name\icon.png") }
 Save-Icon (Join-Path $Root 'installer\src\setup.ico') {   # cyan arrow into a yellow tray

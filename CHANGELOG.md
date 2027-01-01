@@ -6,8 +6,9 @@ their line.
 
 ## 1.9.0 "Uskudar" (2027-01-01)
 
-A new unit joins the series: **NeuralHub HB-4**, a project hub for the Claude desktop app. All ten apps are at 1.9.0.
-Run the new setup over an existing installation; options, settings and personal data are kept.
+Two new units join the series, both for the Claude desktop app: **NeuralHub HB-4**, a project hub, and **NeuralKarf
+KF-1**, a wake word. All eleven apps are at 1.9.0. Run the new setup over an existing installation; options, settings and
+personal data are kept.
 
 ### Added
 
@@ -23,8 +24,14 @@ Run the new setup over an existing installation; options, settings and personal 
   - Projects come from Claude's chats by themselves; rename, hide or add them, and move a chat to another project.
   - It only reads the Claude app's records on your PC, and nothing while its window is closed.
   - The four themes of the series, Turkish and English, the keyboard throughout.
-- **NeuralDeck** finds NeuralHub by name, model code and description, and lists all ten programs when it opens.
-- **Setup:** an option to start NeuralHub with Windows (off by default; `hub` in `/secenekler`).
+- **NeuralKarf:** say "Karf" and Claude's voice mode opens without its window coming up, with the speech waves at the top
+  of the main screen in the colours of the series theme; the cross on the indicator ends the conversation.
+  - It learns how you say the word (five times, at the first start) and answers to that; quiet speech is raised first.
+  - A session named "Karf" in the Claude app's Code tab is called instead of a chat, so Claude can work on your computer.
+  - Listening and recognizing happen on your PC; no sound is stored or sent. Needs Windows' English speech recognition.
+    Turkish only for now.
+- **NeuralDeck** finds both by name, model code and description, and lists all eleven programs when it opens.
+- **Setup:** options to start NeuralHub and NeuralKarf with Windows (off by default; `hub` and `karf` in `/secenekler`).
 
 ### Changed
 

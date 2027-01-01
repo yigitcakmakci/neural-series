@@ -6,6 +6,11 @@
 <style>
   html, body { width: 1600px; height: 980px; }
   .shot { position: absolute; filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .75)) drop-shadow(0 0 28px rgba(0, 240, 255, .10)); }
+  /* NeuralKarf's indicator: the upper one of its picture, cut out along its frame */
+  .karf::before {
+    content: ""; display: block; width: 427px; height: 50px; background: url(../images/screenshots/neuralkarf.png) -11.2px -11.6px / 449.6px auto;
+    clip-path: polygon(0 0, 414px 0, 100% 13px, 100% 100%, 13px 100%, 0 calc(100% - 13px));
+  }
   .label {
     position: absolute; z-index: 9; display: flex; align-items: center; gap: 8px;
     color: var(--ink); font: 15px/1 var(--font-mono); letter-spacing: .14em;
@@ -17,7 +22,7 @@
 <div class="device"><div class="body">
   <div class="band">
     <span class="code">NS-1</span><span class="name">LINEUP</span>
-    <span class="readout">10 UNITS ONLINE // v1.9.0 USKUDAR</span><span class="hazard"></span>
+    <span class="readout">11 UNITS ONLINE // v1.9.0 USKUDAR</span><span class="hazard"></span>
   </div>
   <div class="screen"></div>
   <img class="shot" src="../images/screenshots/neuralweb.png" style="left: 40px; top: 84px; width: 740px;">
@@ -30,7 +35,8 @@
   <img class="shot" src="../images/screenshots/neuralsnap.png" style="left: 330px; top: 640px; width: 400px;">
   <img class="shot" src="../images/screenshots/neuralhub.png" style="left: 872px; top: 84px; width: 384px;">
   <img class="shot deck" src="../images/screenshots/neuraldeck.png" style="left: 560px; top: 250px; width: 470px;">
-  <div class="label" style="left: 52px; top: 940px;">DK-0 · NW-1 · VW-3 · KX-9 · PL-2 · SN-8 · HB-4 · NT-5 · NV-4 · NP-7</div>
+  <div class="shot karf" style="left: 1088px; top: 898px;"></div>
+  <div class="label" style="left: 52px; top: 940px;">DK-0 · NW-1 · VW-3 · KX-9 · PL-2 · SN-8 · HB-4 · KF-1 · NT-5 · NV-4 · NP-7</div>
 </div></div>
 </body>
 </html>

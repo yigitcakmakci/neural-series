@@ -71,6 +71,7 @@ namespace NeuralSetup
                 case "NeuralPulse": return P("Sistem izleyici: CPU, bellek, disk, ağ, GPU", "System monitor: CPU, memory, GPU");
                 case "NeuralSnap": return P("Ekran görüntüsü: seç, işaretle, kopyala", "Screenshots: select, mark up, copy");
                 case "NeuralHub": return P("Claude sohbetlerin için proje panosu", "A project hub for your Claude chats");
+                case "NeuralKarf": return P("\"Karf\" de, Claude seni dinlesin", "Say \"Karf\" and talk to Claude");
             }
             return app;
         }
@@ -91,6 +92,7 @@ namespace NeuralSetup
                 case "NeuralPulse": return en ? "NeuralPulse System Monitor" : "NeuralPulse Sistem İzleyici";
                 case "NeuralSnap": return en ? "NeuralSnap Screenshot Tool" : "NeuralSnap Ekran Görüntüsü";
                 case "NeuralHub": return en ? "NeuralHub Project Hub" : "NeuralHub Proje Panosu";
+                case "NeuralKarf": return en ? "NeuralKarf Wake Word" : "NeuralKarf Sesle Çağırma";
             }
             return app;
         }
@@ -109,6 +111,7 @@ namespace NeuralSetup
                 case "NeuralPulse": return P("NeuralPulse PL-2 cyberpunk sistem izleyici", "NeuralPulse PL-2 cyberpunk system monitor");
                 case "NeuralSnap": return P("NeuralSnap SN-8 cyberpunk ekran görüntüsü aracı", "NeuralSnap SN-8 cyberpunk screenshot tool");
                 case "NeuralHub": return P("NeuralHub HB-4 cyberpunk proje panosu", "NeuralHub HB-4 cyberpunk project hub");
+                case "NeuralKarf": return P("NeuralKarf KF-1 cyberpunk sesle çağırma", "NeuralKarf KF-1 cyberpunk wake word");
             }
             return app;
         }
@@ -127,6 +130,7 @@ namespace NeuralSetup
                 case "NeuralPulse": return P("NeuralPulse PL-2 sistem izleyici", "NeuralPulse PL-2 system monitor");
                 case "NeuralSnap": return P("NeuralSnap SN-8 ekran görüntüsü aracı", "NeuralSnap SN-8 screenshot tool");
                 case "NeuralHub": return P("NeuralHub HB-4 proje panosu", "NeuralHub HB-4 project hub");
+                case "NeuralKarf": return P("NeuralKarf KF-1 sesle çağırma", "NeuralKarf KF-1 wake word");
             }
             return app;
         }
@@ -208,6 +212,8 @@ namespace NeuralSetup
         public static string LogSnapStarted { get { return P("  NeuralSnap arka planda başlatıldı", "  NeuralSnap started in the background"); } }
         public static string LogHubStopped { get { return P("NeuralHub durduruldu", "NeuralHub stopped"); } }
         public static string LogHubStarted { get { return P("  NeuralHub arka planda başlatıldı", "  NeuralHub started in the background"); } }
+        public static string LogKarfStopped { get { return P("NeuralKarf durduruldu", "NeuralKarf stopped"); } }
+        public static string LogKarfStarted { get { return P("  NeuralKarf arka planda başlatıldı", "  NeuralKarf started in the background"); } }
         public static string LogWatcherStarted { get { return P("  Gezgin izleyicisi başlatıldı", "  File Explorer watcher started"); } }
 
         /* ------------------------------------------------------------ errors */
@@ -263,7 +269,7 @@ namespace NeuralSetup
         /* ------------------------------------------------------------ welcome */
         public static string StatusPackage(string size, string version) { return F("Paket: {0} · Neural serisi {1}", "Package: {0} · Neural Series {1}", size, version); }
         public static string WelcomeTitle { get { return P("Neural serisine hoş geldin", "Welcome to the Neural Series"); } }
-        public static string WelcomeLead { get { return P("Bu sihirbaz Neural serisinin on programını bilgisayarına kurar. Hepsi aynı Neural tasarımını ve tek bir ortak Electron çalışma klasörünü paylaşır.", "This wizard installs the ten apps of the Neural Series on your computer. They all share the same Neural design and a single Electron runtime folder."); } }
+        public static string WelcomeLead { get { return P("Bu sihirbaz Neural serisinin on bir programını bilgisayarına kurar. Hepsi aynı Neural tasarımını paylaşır.", "This wizard installs the eleven apps of the Neural Series on your computer. They all share the same Neural design."); } }
         public static string WelcomeExisting(string root) { return F("Bilgisayarında bir Neural kurulumu var: {0}\nKurulum onu güncelleyecek. Ayarların, yer imlerin, şifrelerin ve notların olduğu gibi kalır.", "There is a Neural installation on this computer: {0}\nThe setup will update it. Your settings, bookmarks, passwords and notes stay as they are.", root); }
         public static string WelcomeNote { get { return P("Ayarlar ve kişisel veriler programlardan ayrı tutulur; güncelleme ya da yeniden kurulum onlara dokunmaz.", "Settings and personal data are kept apart from the apps; updating or reinstalling never touches them."); } }
         public static string WelcomeStart { get { return P("Başla  ›", "Start  ›"); } }
@@ -271,10 +277,9 @@ namespace NeuralSetup
 
         /* ------------------------------------------------------------ programs and location */
         public static string AppsTitle { get { return P("Programlar ve konum", "Apps and location"); } }
-        public static string AppsLead { get { return P("Kurulacak programları ve kurulum klasörünü seç. Seçmediğin programlar bilgisayarında zaten kuruluysa oldukları gibi kalır.", "Choose the apps to install and the install folder. Apps you leave unchecked stay as they are if they are already installed."); } }
+        public static string AppsLead { get { return P("Kurulacakları seç. Seçmediğin bir program zaten kuruluysa olduğu gibi kalır.", "Choose the apps to install. An installed app you leave unchecked stays as it is."); } }
         public static string AppsFolder { get { return P("Kurulum klasörü", "Install folder"); } }
         public static string AppsBrowse { get { return P("Neural programlarının kurulacağı yeri seç. Seçtiğin klasörün içinde bir Neural klasörü açılır.", "Choose where to install the Neural apps. A Neural folder is created inside the folder you choose."); } }
-        public static string AppsNote { get { return P("Programlar ortak Electron dosyalarını sabit bağlantıyla paylaşır; aynı dosyalar diskte bir kez durur.", "The apps share the Electron runtime files through hard links, so those files are on the disk only once."); } }
         public static string StatusNeed(string need, string free) { return free == null ? F("Gereken alan ≈ {0}", "Space needed ≈ {0}", need) : F("Gereken alan ≈ {0} · boş: {1}", "Space needed ≈ {0} · free: {1}", need, free); }
 
         /* ------------------------------------------------------------ Windows */
@@ -309,6 +314,8 @@ namespace NeuralSetup
         public static string OptSnapSub { get { return P("Windows açılınca başlar; Ctrl+Alt+S ile ekran görüntüsü alınır.", "Starts with Windows; Ctrl+Alt+S takes a screenshot."); } }
         public static string OptHub { get { return P("NeuralHub: açılışta başlat", "NeuralHub: start with Windows"); } }
         public static string OptHubSub { get { return P("Windows açılınca arka planda bekler; Ctrl+Alt+P ile proje panosu açılır.", "Starts with Windows and waits in the background; Ctrl+Alt+P opens the project hub."); } }
+        public static string OptKarf { get { return P("NeuralKarf: açılışta başlat", "NeuralKarf: start with Windows"); } }
+        public static string OptKarfSub { get { return P("Mikrofonu bu bilgisayarda dinler; \"Karf\" deyince Claude'un konuşma modu açılır.", "Listens to the microphone on this PC; saying \"Karf\" opens Claude's voice mode."); } }
         public static string OptUpdate { get { return P("Yeni sürümleri denetle", "Check for new versions"); } }
         public static string OptUpdateSub { get { return P("Günde en fazla bir kez GitHub'a sorar; yeni sürüm çıkınca bildirir.", "Asks GitHub at most once a day; tells you when a new version is out."); } }
 
