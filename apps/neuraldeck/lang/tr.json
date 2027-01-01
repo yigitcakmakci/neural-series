@@ -93,6 +93,7 @@
   "err.overflow": "TAŞMA",
   "prog.pulse": "Sistem izleyici",
   "prog.snap": "Ekran görüntüsü aracı",
+  "prog.hub": "Proje panosu",
   "cmd.cpu.usage": "cpu",
   "cmd.cpu.title": "Sistem yükü",
   "cmd.cpu.what": "CPU, bellek ve en çok kaynak kullanan süreçler",

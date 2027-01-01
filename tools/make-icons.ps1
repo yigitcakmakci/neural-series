@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Draws every icon of the Neural series: the seven app icons, the setup icon and the optional Windows icon set.
+  Draws every icon of the Neural series: the app icons, the setup icon and the optional Windows icon set.
 
 .DESCRIPTION
   All icons share one tile: a yellow chamfered frame (top-right and bottom-left corners cut) around a dark core,
@@ -129,6 +129,17 @@ $apps = [ordered]@{
     & $stroke $yellowC 12 @(98, 194, 60, 194, 60, 156) $false
     & $rect $C 100 123 56 10
     & $rect $C 123 100 10 56
+  }
+  'neuralhub' = {    # project hub: a yellow core wired to four cyan projects
+    & $rect $C 52 52 36 36
+    & $rect $C 168 52 36 36
+    & $rect $C 52 168 36 36
+    & $rect $C 168 168 36 36
+    & $stroke $cyanC 12 @(84, 84, 110, 110) $false
+    & $stroke $cyanC 12 @(172, 84, 146, 110) $false
+    & $stroke $cyanC 12 @(84, 172, 110, 146) $false
+    & $stroke $cyanC 12 @(172, 172, 146, 146) $false
+    & $rect $Y 102 102 52 52
   }
 }
 foreach ($name in $apps.Keys) { Save-Icon (Join-Path $Root "apps\$name\$name.ico") $apps[$name] (Join-Path $Root "apps\$name\icon.png") }

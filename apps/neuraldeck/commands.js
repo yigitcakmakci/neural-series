@@ -30,6 +30,7 @@ const PROGRAMS = [
   { id: "NeuralView", code: "VW-3", what: "prog.view", keys: ["view", "göster", "resim", "görüntüleyici", "fotoğraf", "picture", "photo"] },
   { id: "NeuralPulse", code: "PL-2", what: "prog.pulse", keys: ["pulse", "sistem", "sistem izleyici", "görev yöneticisi", "task manager", "monitor", "bellek", "ram"] },
   { id: "NeuralSnap", code: "SN-8", what: "prog.snap", keys: ["snap", "ekran görüntüsü", "ekran alıntısı", "screenshot", "capture", "yakala"] },
+  { id: "NeuralHub", code: "HB-4", what: "prog.hub", keys: ["hub", "pano", "projeler", "proje panosu", "projects", "project hub", "claude"] },
 ];
 const program = (id) => PROGRAMS.find((p) => p.id === id);
 
@@ -282,7 +283,7 @@ function suggest(input, env) {
     ranked.push({ s: s - 1, item: { title: T(c.usage), detail: off ? T("item.not-installed", { detail: title, app: app.id }) : `${title} · ${what}`, chip: c.id === "calc" ? "=" : ">_", disabled: !!off, complete: c.id === "calc" ? "= " : `${wordOf(c)} `, action: { type: "complete" } } });
   }
   ranked.sort((a, b) => b.s - a.s);
-  out.push(...ranked.slice(0, MAX).map((r) => r.item));
+  out.push(...ranked.slice(0, q ? MAX : PROGRAMS.length).map((r) => r.item)); // an empty palette lists every program
   if (q && !looksLikeUrl(q) && !MATH.test(q)) out.push(searchItem(env, q));
   return out.slice(0, MAX + 2);
 }

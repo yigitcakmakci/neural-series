@@ -46,6 +46,7 @@ namespace NeuralSetup
             new AppInfo("NeuralDeck", "DK-0", "neuraldeck.ico", "NeuralDeck", false),
             new AppInfo("NeuralPulse", "PL-2", "neuralpulse.ico", "NeuralPulse", false),
             new AppInfo("NeuralSnap", "SN-8", "neuralsnap.ico", "NeuralSnap", false),
+            new AppInfo("NeuralHub", "HB-4", "neuralhub.ico", "NeuralHub", false),
         };
         // The programs of the first release (1.0). An installation whose manifest has no "Bilinen" line was made by a
         // setup that knew only these, so any other program is new to it and is offered as checked when updating.
@@ -62,6 +63,7 @@ namespace NeuralSetup
         public bool ViewOpenWith = true;
         public bool DeckAutostart;
         public bool SnapAutostart = true; // NeuralSnap waits in the background for its shortcut (Ctrl+Alt+S)
+        public bool HubAutostart; // NeuralHub waits in the background for its shortcut (Ctrl+Alt+P)
         public bool UpdateCheck = true; // the programs ask GitHub for new versions (apps\shared\update-check.js)
         public bool RemoveData;
         public bool Test;
@@ -173,6 +175,7 @@ namespace NeuralSetup
             if (o.NavWatch && o.NavDefault && o.Apps.Contains("NeuralNav") && !o.Test) StartWatcher();
             if ((o.DeckAutostart || deckWasRunning) && o.Apps.Contains("NeuralDeck") && !o.Test) StartDeck();
             if ((o.SnapAutostart || snapWasRunning) && o.Apps.Contains("NeuralSnap") && !o.Test) StartSnap();
+            if ((o.HubAutostart || hubWasRunning) && o.Apps.Contains("NeuralHub") && !o.Test) StartHub();
             progress(1, L.ProgressInstalled);
             log(L.LogDone);
         }
@@ -211,6 +214,7 @@ namespace NeuralSetup
             if (o.Apps.Contains("NeuralView")) { if (o.ViewOpenWith) RegisterView(r); else UnregisterView(r); }
             if (o.Apps.Contains("NeuralDeck")) { if (o.DeckAutostart) r.Set(RunKey, "NeuralDeck", Q(ExePath("NeuralDeck")) + " --arka-plan"); else UnsetDeckRun(r); }
             if (o.Apps.Contains("NeuralSnap")) { if (o.SnapAutostart) r.Set(RunKey, "NeuralSnap", Q(ExePath("NeuralSnap")) + " --arka-plan"); else UnsetSnapRun(r); }
+            if (o.Apps.Contains("NeuralHub")) { if (o.HubAutostart) r.Set(RunKey, "NeuralHub", Q(ExePath("NeuralHub")) + " --arka-plan"); else UnsetHubRun(r); }
             if (o.WindowsIcons) SetIcons(r); else UnsetIcons(r);
             log(o.Test ? L.LogRegistryTest : L.LogRegistry);
 
@@ -390,6 +394,7 @@ namespace NeuralSetup
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         void UnsetDeckRun(Reg r) { UnsetRun(r, "NeuralDeck"); }
         void UnsetSnapRun(Reg r) { UnsetRun(r, "NeuralSnap"); }
+        void UnsetHubRun(Reg r) { UnsetRun(r, "NeuralHub"); }
         // Removes a program's sign-in entry, but only when it still points at that program.
         void UnsetRun(Reg r, string app)
         {
@@ -596,6 +601,7 @@ namespace NeuralSetup
                 "NeuralWebKayit=" + B(has("NeuralWeb") && now.WebRegister), "NeuralViewAc=" + B(has("NeuralView") && now.ViewOpenWith),
                 "NeuralDeckBaslangic=" + B(has("NeuralDeck") && now.DeckAutostart),
                 "NeuralSnapBaslangic=" + B(has("NeuralSnap") && now.SnapAutostart),
+                "NeuralHubBaslangic=" + B(has("NeuralHub") && now.HubAutostart),
                 "WindowsSimgeleri=" + B(now.WindowsIcons),
                 "Guncelleme=" + B(now.UpdateCheck),
                 "Bilinen=" + string.Join(",", Apps.All.Select(a => a.Id)),
@@ -641,7 +647,7 @@ namespace NeuralSetup
             StopBackground();
             progress(0.05, L.ProgressUnregistering);
             var r = R;
-            UnregisterPad(r); UnregisterNavMenu(r); UnsetNavDefault(r); UnregisterTerm(r); UnregisterWeb(r); UnregisterView(r); UnsetDeckRun(r); UnsetSnapRun(r); UnsetIcons(r);
+            UnregisterPad(r); UnregisterNavMenu(r); UnsetNavDefault(r); UnregisterTerm(r); UnregisterWeb(r); UnregisterView(r); UnsetDeckRun(r); UnsetSnapRun(r); UnsetHubRun(r); UnsetIcons(r);
             log(o.NavDefault ? L.LogUnregisteredNav : L.LogUnregistered);
 
             // Every shortcut that points into the installation, whatever its name (Turkish or English).
@@ -714,23 +720,24 @@ namespace NeuralSetup
         }
         // Programs that run in the background with nothing to save: the setup stops them itself instead of asking.
         // sngrab is NeuralSnap's screen-capture helper; it ends with NeuralSnap but may still hold its file for a moment.
-        static readonly string[] Background = { "nvwatch", "NeuralDeck", "NeuralSnap", "sngrab" };
+        static readonly string[] Background = { "nvwatch", "NeuralDeck", "NeuralSnap", "sngrab", "NeuralHub" };
         public static bool IsBackground(Process p) { return Background.Any(n => p.ProcessName.Equals(n, StringComparison.OrdinalIgnoreCase)); }
-        bool deckWasRunning, snapWasRunning;
+        bool deckWasRunning, snapWasRunning, hubWasRunning;
         void StopBackground()
         {
-            var stopped = new HashSet<string>(); // NeuralDeck and NeuralSnap are several processes of the same name (Electron)
+            var stopped = new HashSet<string>(); // NeuralDeck, NeuralSnap and NeuralHub are several processes of the same name (Electron)
             foreach (var p in RunningIn(o.Root).Where(IsBackground))
             {
                 string name = p.ProcessName;
                 bool deck = name.Equals("NeuralDeck", StringComparison.OrdinalIgnoreCase);
                 bool snap = name.Equals("NeuralSnap", StringComparison.OrdinalIgnoreCase);
+                bool hub = name.Equals("NeuralHub", StringComparison.OrdinalIgnoreCase);
                 bool helper = name.Equals("sngrab", StringComparison.OrdinalIgnoreCase);
                 try
                 {
                     p.Kill(); p.WaitForExit(3000);
-                    if (!helper) stopped.Add(deck ? L.LogDeckStopped : snap ? L.LogSnapStopped : L.LogWatcherStopped);
-                    deckWasRunning |= deck; snapWasRunning |= snap;
+                    if (!helper) stopped.Add(deck ? L.LogDeckStopped : snap ? L.LogSnapStopped : hub ? L.LogHubStopped : L.LogWatcherStopped);
+                    deckWasRunning |= deck; snapWasRunning |= snap; hubWasRunning |= hub;
                 }
                 catch { }
             }
@@ -743,6 +750,10 @@ namespace NeuralSetup
         void StartSnap()
         {
             try { Process.Start(new ProcessStartInfo(ExePath("NeuralSnap"), "--arka-plan") { UseShellExecute = false }); log(L.LogSnapStarted); } catch { }
+        }
+        void StartHub()
+        {
+            try { Process.Start(new ProcessStartInfo(ExePath("NeuralHub"), "--arka-plan") { UseShellExecute = false }); log(L.LogHubStarted); } catch { }
         }
         void StartWatcher()
         {
@@ -830,6 +841,8 @@ namespace NeuralSetup
                 o.DeckAutostart = has(@"Software\Microsoft\Windows\CurrentVersion\Run", "NeuralDeck", "NeuralDeck.exe");
             if (Directory.Exists(Path.Combine(o.Root, "NeuralSnap", "Program"))) // new to an installation: on, like a fresh install
                 o.SnapAutostart = has(@"Software\Microsoft\Windows\CurrentVersion\Run", "NeuralSnap", "NeuralSnap.exe");
+            if (Directory.Exists(Path.Combine(o.Root, "NeuralHub", "Program")))
+                o.HubAutostart = has(@"Software\Microsoft\Windows\CurrentVersion\Run", "NeuralHub", "NeuralHub.exe");
             string icon = r.GetRaw(@"Software\Microsoft\Windows\CurrentVersion\Explorer\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}\DefaultIcon", "");
             o.WindowsIcons = icon != null && (icon.IndexOf(@"\Simgeler\", StringComparison.OrdinalIgnoreCase) >= 0 || icon.IndexOf("NeuralIcons", StringComparison.OrdinalIgnoreCase) >= 0);
             o.UpdateCheck = UpdateCheckIn(o); // the switch may have been changed in a program since

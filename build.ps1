@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Builds the nine Neural programs and the Windows setup from a clean clone.
+  Builds the ten Neural programs and the Windows setup from a clean clone.
 
 .DESCRIPTION
   1. npm ci       Electron, xterm.js, the bundled typefaces (@fontsource) and NeuralWeb's ad blocker, at the
@@ -171,16 +171,21 @@ Copy-Files "$apps\neuralsnap" $snap @('index.html', 'styles.css', 'app.js', 'ann
 Copy-Fonts "$snap\fonts" @('fonts.css')
 Invoke-Csc @('/target:exe', '/platform:x64', "/out:$snap\sngrab.exe", "$apps\neuralsnap\sngrab.cs")
 
+# NeuralHub HB-4, which reads the projects and chats to show with data.js and hands requests to Claude Code with claude.js
+$hub = "$stage\apps\NeuralHub"
+Copy-Files "$apps\neuralhub" $hub @('index.html', 'styles.css', 'app.js', 'data.js', 'claude.js', 'talks.js', 'demo.js', 'main.js', 'preload.js', 'package.json', 'icon.png', 'neuralhub.ico')
+Copy-Fonts "$hub\fonts" @('fonts.css')
+
 # The series theme module, next to the main.js of every program that follows the series theme (NeuralCalc has none)
-foreach ($a in 'NeuralPad', 'NeuralNav', 'NeuralTerm', 'NeuralWeb', 'NeuralView', 'NeuralDeck', 'NeuralPulse', 'NeuralSnap') { Copy-Item "$apps\shared\theme-sync.js" "$stage\apps\$a\theme-sync.js" }
+foreach ($a in 'NeuralPad', 'NeuralNav', 'NeuralTerm', 'NeuralWeb', 'NeuralView', 'NeuralDeck', 'NeuralPulse', 'NeuralSnap', 'NeuralHub') { Copy-Item "$apps\shared\theme-sync.js" "$stage\apps\$a\theme-sync.js" }
 # The hand-off module (which series program opens a file, a folder or an address) and the update check, which opens
 # a new version's release page through it: next to every program's main.js
-foreach ($a in 'NeuralCalc', 'NeuralPad', 'NeuralNav', 'NeuralTerm', 'NeuralWeb', 'NeuralView', 'NeuralDeck', 'NeuralPulse', 'NeuralSnap') {
+foreach ($a in 'NeuralCalc', 'NeuralPad', 'NeuralNav', 'NeuralTerm', 'NeuralWeb', 'NeuralView', 'NeuralDeck', 'NeuralPulse', 'NeuralSnap', 'NeuralHub') {
   foreach ($f in 'handoff.js', 'update-check.js') { Copy-Item "$apps\shared\$f" "$stage\apps\$a\$f" }
 }
 # The interface language: each program's lang\ folder, the language module next to its main.js and the text helper
 # next to its pages (NeuralWeb's neural:// pages are served from pages\, so they get their own copy)
-foreach ($a in 'NeuralCalc', 'NeuralPad', 'NeuralNav', 'NeuralTerm', 'NeuralWeb', 'NeuralView', 'NeuralDeck', 'NeuralPulse', 'NeuralSnap') {
+foreach ($a in 'NeuralCalc', 'NeuralPad', 'NeuralNav', 'NeuralTerm', 'NeuralWeb', 'NeuralView', 'NeuralDeck', 'NeuralPulse', 'NeuralSnap', 'NeuralHub') {
   Copy-Item "$apps\$($a.ToLower())\lang" "$stage\apps\$a\lang" -Recurse
   foreach ($f in 'language.js', 'i18n.js') { Copy-Item "$apps\shared\$f" "$stage\apps\$a\$f" }
 }

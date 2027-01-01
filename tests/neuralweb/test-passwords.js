@@ -205,9 +205,9 @@ function launch(hello) {
   await sleep(200);
   snap("pw-page.png");
   await pw.evaluate(`[...document.querySelectorAll(".prow")].find(r => r.textContent.includes(${JSON.stringify(USER)})).querySelectorAll(".ib")[1].click(); return 1;`);
-  await sleep(500);
-  const clip = execFileSync("powershell", ["-NoProfile", "-Command", "Get-Clipboard"], { encoding: "utf8" }).trim();
-  check(clip === PASS2, "kopyala şifreyi panoya koyuyor");
+  const copied = () => execFileSync("powershell", ["-NoProfile", "-Command", "Get-Clipboard"], { encoding: "utf8" }).trim() === PASS2;
+  const onClip = await waitFor(copied); // a busy PC needs more than a moment
+  check(onClip, "kopyala şifreyi panoya koyuyor", onClip ? "" : await pw.evaluate(`return [...document.querySelectorAll(".toast")].map(t => t.textContent).join(" | ") || "bildirim yok";`));
   execFileSync("powershell", ["-NoProfile", "-Command", "Set-Clipboard -Value ' '"]);
   const fromHistory = await (async () => {
     await U(`nw.cmd("history"); return 1;`);

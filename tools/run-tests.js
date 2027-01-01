@@ -13,11 +13,11 @@ const { spawn, execFile, execFileSync } = require("child_process");
 const ROOT = path.join(__dirname, "..");
 const TMP = path.join(os.tmpdir(), "neural-testler", "run-" + process.pid);
 const CSC = path.join(process.env.SystemRoot || "C:\\Windows", "Microsoft.NET", "Framework64", "v4.0.30319", "csc.exe");
-const UNITS = ["neuralsnap/test-annotate", "neuralsnap/test-grab", "neuralpulse/test-sensor", "neuraldeck/test-commands", "shared/test-i18n", "shared/test-update-check", "shared/test-release-notes",
+const UNITS = ["neuralsnap/test-annotate", "neuralsnap/test-grab", "neuralpulse/test-sensor", "neuraldeck/test-commands", "neuralhub/test-data", "neuralhub/test-talks", "shared/test-i18n", "shared/test-update-check", "shared/test-release-notes",
   "shared/test-language", "shared/test-handoff", "neuralterm/test-links", "neuralnav/test-ops", "neuralweb/test-store", "neuralview/test-meta", "shared/test-theme-sync"];
 // One lane runs its tests one after the other: they share debugging ports.
 const LANES = [
-  ["neuralpulse/test-pulse", "shared/test-theme-e2e"],
+  ["neuralpulse/test-pulse", "neuralhub/test-hub", "shared/test-theme-e2e"],
   ["shared/test-lang-e2e", "shared/test-update-e2e", "neuralweb/test-close"],
   ["neuralview/test-view", "neuralweb/test-web", "neuralweb/test-passwords"],
 ];

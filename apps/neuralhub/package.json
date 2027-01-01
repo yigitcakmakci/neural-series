@@ -1,0 +1,8 @@
+{
+  "name": "neuralhub",
+  "productName": "NeuralHub",
+  "version": "1.9.0",
+  "description": "NeuralHub HB-4 Neural serisi proje panosu",
+  "private": true,
+  "main": "main.js"
+}

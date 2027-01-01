@@ -41,4 +41,14 @@ async function attach(target) {
   };
   return { call, evaluate, key, click, close: () => ws.close(), target };
 }
-module.exports = { sleep, targets, waitTarget, attach };
+// Attached to a page that is still loading, the first question can fall into the document it replaces ("Execution context
+// was destroyed"): this waits until the page has loaded and returns the same client.
+async function loaded(c, ms = 15000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    try { if (await c.evaluate("return document.readyState === 'complete' && location.href !== 'about:blank';")) return c; } catch (e) { /* replaced meanwhile */ }
+    await sleep(100);
+  }
+  throw new Error("the page did not finish loading");
+}
+module.exports = { sleep, targets, waitTarget, attach, loaded };

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr" class="theme-neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralHub</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" href="icon.png">
+</head>
+<body>
+<div class="window">
+  <div class="frame">
+    <div class="frame-inner" id="app">
+      <header class="band">
+        <div class="brand" aria-hidden="true"><span class="brand-model">HB-4</span><span class="brand-name">NEURALHUB</span></div>
+        <div class="band-title" id="band-title" data-i18n="band.title">Proje Panosu</div>
+        <span class="hazard" aria-hidden="true"></span>
+        <div class="win-btns">
+          <button class="win-btn" id="win-min" type="button" aria-label="Simge durumuna küçült" title="Küçült" data-i18n-aria-label="win.minimize.aria" data-i18n-title="win.minimize"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 9.5h8"/></svg></button>
+          <button class="win-btn" id="win-max" type="button" aria-label="Ekranı kapla" title="Ekranı kapla" data-i18n-aria-label="win.maximize" data-i18n-title="win.maximize"><svg class="ic-max" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5h7v7h-7z"/></svg><svg class="ic-restore" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M2.5 4.5h5v5h-5z"/></svg></button>
+          <button class="win-btn close" id="win-close" type="button" aria-label="Gizle" title="Gizle (Esc)" data-i18n-aria-label="win.hide.aria" data-i18n-title="win.hide"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <h1 class="headline" id="headline" role="status"></h1>
+        <span class="grow"></span>
+        <button class="tool-btn wide" id="add-btn" type="button" title="Klasör ekle (Ctrl+O)" data-i18n-title="add.tip"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg><span data-i18n="add">Klasör ekle</span></button>
+        <div class="size" role="group" aria-label="Yazı boyutu" data-i18n-aria-label="size">
+          <button class="tool-btn small-a" id="size-down" type="button" title="Yazıyı küçült (Ctrl -)" aria-label="Yazıyı küçült (Ctrl -)" data-i18n-title="size.down" data-i18n-aria-label="size.down">A−</button>
+          <button class="tool-btn big-a" id="size-up" type="button" title="Yazıyı büyüt (Ctrl +)" aria-label="Yazıyı büyüt (Ctrl +)" data-i18n-title="size.up" data-i18n-aria-label="size.up">A+</button>
+        </div>
+        <button class="tool-btn" id="menu-btn" type="button" title="Ayarlar" aria-label="Ayarlar" data-i18n-title="settings" data-i18n-aria-label="settings"><svg class="dots" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h2M5 6h2M9 6h2"/></svg></button>
+      </div>
+
+      <main class="screen" id="screen">
+        <div class="beam-track" aria-hidden="true"><div class="beam"></div></div>
+        <nav class="list" id="list" aria-label="Projeler" data-i18n-aria-label="list.aria"></nav>
+        <section class="detail" id="detail" aria-label="Seçili proje" data-i18n-aria-label="detail.aria"></section>
+        <div class="blank" id="blank" hidden>
+          <p class="blank-head" id="blank-head"></p>
+          <p id="blank-text"></p>
+        </div>
+      </main>
+
+      <footer class="statusbar">
+        <span id="st-key"></span>
+        <span id="st-demo" hidden data-i18n="status.demo">DEMO VERİSİ</span>
+        <span id="st-source"></span>
+      </footer>
+    </div>
+  </div>
+  <div class="rz rz-n" data-edge="n"></div>
+  <div class="rz rz-s" data-edge="s"></div>
+  <div class="rz rz-e" data-edge="e"></div>
+  <div class="rz rz-w" data-edge="w"></div>
+  <div class="rz rz-ne" data-edge="ne"></div>
+  <div class="rz rz-nw" data-edge="nw"></div>
+  <div class="rz rz-se" data-edge="se"></div>
+  <div class="rz rz-sw" data-edge="sw"></div>
+</div>
+
+<div id="popups"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="hud-dialog" id="dlg-rename">
+  <form method="dialog">
+    <div class="dlg-body">
+      <h2 class="dlg-head" data-i18n="rename.title">Projeyi yeniden adlandır</h2>
+      <div class="dlg-content">
+        <input class="field" id="rename-name" type="text" maxlength="80" spellcheck="false" autocomplete="off" aria-label="Projenin adı" data-i18n-aria-label="rename.aria">
+        <p class="hint" data-i18n="rename.hint">Yalnızca buradaki ad değişir, klasörün adı aynı kalır. Boş bırakırsan klasörün adı görünür.</p>
+      </div>
+      <div class="btns">
+        <button value="ok" class="primary" data-i18n="dlg.save">Kaydet</button>
+        <button value="cancel" formnovalidate data-i18n="dlg.cancel">Vazgeç</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="hud-dialog" id="dlg-remove">
+  <form method="dialog">
+    <div class="dlg-body">
+      <h2 class="dlg-head" data-i18n="remove.title">Sohbeti panodan kaldır</h2>
+      <div class="dlg-content">
+        <p class="named" id="remove-name"></p>
+        <p data-i18n="remove.text">Panodaki istekler ve cevaplar silinir. Claude'un yaptığı işler ve kendi kaydı kalır.</p>
+      </div>
+      <div class="btns">
+        <button value="ok" class="primary" data-i18n="remove.ok">Kaldır</button>
+        <button value="cancel" data-i18n="dlg.cancel">Vazgeç</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="hud-dialog" id="dlg-shortcut">
+  <form method="dialog">
+    <div class="dlg-body">
+      <h2 class="dlg-head" data-i18n="sc.title">Kısayol</h2>
+      <div class="dlg-content">
+        <p data-i18n="sc.text">Bu tuşlar NeuralHub'ı her yerden açar ve gizler. Değiştirmek için düğmeye, sonra yeni tuşlara bas.</p>
+        <button class="key" id="sc-key" type="button"></button>
+        <p class="sc-msg" id="sc-msg" role="status"></p>
+      </div>
+      <div class="btns"><button value="ok" class="primary" id="sc-ok" data-i18n="dlg.ok">Tamam</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="hud-dialog wide" id="dlg-keys">
+  <form method="dialog">
+    <div class="dlg-body">
+      <h2 class="dlg-head" data-i18n="dlg.keys">Klavye kısayolları</h2>
+      <div class="dlg-content"><div class="keys" id="keys-list"></div></div>
+      <div class="btns"><button value="ok" class="primary" data-i18n="dlg.ok">Tamam</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="hud-dialog" id="dlg-about">
+  <form method="dialog">
+    <div class="dlg-body">
+      <h2 class="dlg-head" data-i18n="dlg.about">NeuralHub hakkında</h2>
+      <div class="dlg-content">
+        <p class="about-mark" aria-hidden="true">HB-4</p>
+        <p data-i18n="about.text">Neural serisinin proje panosu. Claude ile çalıştığın projeleri büyük yazıyla bir arada gösterir: hangisi senden cevap bekliyor, hangisi çalışıyor, sıradaki iş ne. Buradan yazdığın istekleri, Claude uygulamasını açmadan Claude Code'a iletir. Claude uygulamasının kayıtlarını yalnızca okur.</p>
+        <p class="hint" id="about-hint"></p>
+      </div>
+      <div class="btns"><button value="ok" class="primary" data-i18n="dlg.ok">Tamam</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script src="../shared/i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

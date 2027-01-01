@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Neural Series: nine cyberpunk desktop apps for Windows" width="100%">
+  <img src="docs/images/banner.png" alt="Neural Series: ten cyberpunk desktop apps for Windows" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/yigitcakmakci/neural-series/releases/latest"><img src="https://img.shields.io/badge/release-v1.8.1-fcee0a?style=for-the-badge&labelColor=0c0d15" alt="Release v1.8.1"></a>
-  <img src="https://img.shields.io/badge/codename-Taksim-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Codename: Taksim">
+  <a href="https://github.com/yigitcakmakci/neural-series/releases/latest"><img src="https://img.shields.io/badge/release-v1.9.0-fcee0a?style=for-the-badge&labelColor=0c0d15" alt="Release v1.9.0"></a>
+  <img src="https://img.shields.io/badge/codename-Uskudar-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Codename: Uskudar">
   <a href="https://github.com/yigitcakmakci/neural-series/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/yigitcakmakci/neural-series/build.yml?branch=main&style=for-the-badge&labelColor=0c0d15&label=build" alt="Build status"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Windows 10 and 11, 64-bit">
   <img src="https://img.shields.io/badge/Electron-44.5.1-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Electron 44.5.1">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <b>NeuralCalc KX-9 &nbsp;·&nbsp; NeuralPad NP-7 &nbsp;·&nbsp; NeuralNav NV-4 &nbsp;·&nbsp; NeuralTerm NT-5 &nbsp;·&nbsp; NeuralWeb NW-1 &nbsp;·&nbsp; NeuralView VW-3 &nbsp;·&nbsp; NeuralDeck DK-0</b><br>
+  <b>NeuralCalc KX-9 &nbsp;·&nbsp; NeuralPad NP-7 &nbsp;·&nbsp; NeuralNav NV-4 &nbsp;·&nbsp; NeuralTerm NT-5 &nbsp;·&nbsp; NeuralWeb NW-1 &nbsp;·&nbsp; NeuralView VW-3 &nbsp;·&nbsp; NeuralDeck DK-0 &nbsp;·&nbsp; NeuralPulse PL-2 &nbsp;·&nbsp; NeuralSnap SN-8 &nbsp;·&nbsp; NeuralHub HB-4</b><br>
   <a href="https://github.com/yigitcakmakci/neural-series/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#user-guide">User guide</a> &nbsp;·&nbsp;
@@ -33,7 +33,7 @@
 
 ## `// 01` What is Neural Series?
 
-Neural Series is a family of nine desktop apps for Windows that share one design language: chamfered device frames,
+Neural Series is a family of ten desktop apps for Windows that share one design language: chamfered device frames,
 a yellow model band with hazard stripes, scanlines, a soft CRT glow and a beam that slowly sweeps the screen. Each app
 carries a model code like a piece of hardware from a fictional maker, Neural Systems.
 
@@ -42,7 +42,7 @@ They are not mock-ups. They are the tools I use every day:
 - **Real apps, real work.** NeuralWeb is my daily browser, NeuralNav can take over from File Explorer, NeuralTerm runs
   PowerShell, Command Prompt, Git Bash and WSL, NeuralPad opens and saves real text files in several encodings, and
   NeuralView pages through the pictures of a folder, NeuralPulse watches the machine, NeuralSnap captures and marks up
-  the screen, and NeuralDeck starts any of them from a keystroke.
+  the screen, NeuralHub keeps my projects in one place, and NeuralDeck starts any of them from a keystroke.
 - **At home in Windows.** Every app has its own executable, icon and taskbar identity, its own Start menu entry, and
   optional hooks into Windows: *Open with*, folder context menus, `nt` in the Run box, a registered web browser.
 - **They work together.** A picture you double-click in NeuralNav opens in NeuralView, a path in NeuralTerm's output
@@ -61,17 +61,18 @@ They are not mock-ups. They are the tools I use every day:
 
 | | Unit | Model | Version | What it is |
 |:-:|---|:-:|:-:|---|
-| <img src="apps/neuralcalc/icon.png" width="44" alt=""> | **NeuralCalc** | `KX-9` | 1.8.1 | Scientific calculator with a readout screen, memory and keyboard input |
-| <img src="apps/neuralpad/icon.png" width="44" alt=""> | **NeuralPad** | `NP-7` | 1.8.1 | Tabbed notepad with find and replace, encodings, sessions and themes |
-| <img src="apps/neuralnav/icon.png" width="44" alt=""> | **NeuralNav** | `NV-4` | 1.8.1 | Tabbed file explorer that can stand in for Windows File Explorer |
-| <img src="apps/neuralterm/icon.png" width="44" alt=""> | **NeuralTerm** | `NT-5` | 1.8.1 | Terminal for PowerShell, PowerShell 7, Command Prompt, Git Bash and WSL |
-| <img src="apps/neuralweb/icon.png" width="44" alt=""> | **NeuralWeb** | `NW-1` | 1.8.1 | Chromium-based web browser with an ad and tracker shield and a password manager |
-| <img src="apps/neuralview/icon.png" width="44" alt=""> | **NeuralView** | `VW-3` | 1.8.1 | Image viewer with folder browsing, zoom, lossless JPEG rotation and EXIF details |
-| <img src="apps/neuraldeck/icon.png" width="44" alt=""> | **NeuralDeck** | `DK-0` | 1.8.1 | Launcher and command palette on a global shortcut: apps, folders, files, sums, searches |
-| <img src="apps/neuralpulse/icon.png" width="44" alt=""> | **NeuralPulse** | `PL-2` | 1.8.1 | System monitor: CPU, memory, disk, network and GPU graphs, and the processes |
-| <img src="apps/neuralsnap/icon.png" width="44" alt=""> | **NeuralSnap** | `SN-8` | 1.8.1 | Screenshot tool on a global shortcut: a region, a window or the screen; arrows, text, pixelate, pin |
+| <img src="apps/neuralcalc/icon.png" width="44" alt=""> | **NeuralCalc** | `KX-9` | 1.9.0 | Scientific calculator with a readout screen, memory and keyboard input |
+| <img src="apps/neuralpad/icon.png" width="44" alt=""> | **NeuralPad** | `NP-7` | 1.9.0 | Tabbed notepad with find and replace, encodings, sessions and themes |
+| <img src="apps/neuralnav/icon.png" width="44" alt=""> | **NeuralNav** | `NV-4` | 1.9.0 | Tabbed file explorer that can stand in for Windows File Explorer |
+| <img src="apps/neuralterm/icon.png" width="44" alt=""> | **NeuralTerm** | `NT-5` | 1.9.0 | Terminal for PowerShell, PowerShell 7, Command Prompt, Git Bash and WSL |
+| <img src="apps/neuralweb/icon.png" width="44" alt=""> | **NeuralWeb** | `NW-1` | 1.9.0 | Chromium-based web browser with an ad and tracker shield and a password manager |
+| <img src="apps/neuralview/icon.png" width="44" alt=""> | **NeuralView** | `VW-3` | 1.9.0 | Image viewer with folder browsing, zoom, lossless JPEG rotation and EXIF details |
+| <img src="apps/neuraldeck/icon.png" width="44" alt=""> | **NeuralDeck** | `DK-0` | 1.9.0 | Launcher and command palette on a global shortcut: apps, folders, files, sums, searches |
+| <img src="apps/neuralpulse/icon.png" width="44" alt=""> | **NeuralPulse** | `PL-2` | 1.9.0 | System monitor: CPU, memory, disk, network and GPU graphs, and the processes |
+| <img src="apps/neuralsnap/icon.png" width="44" alt=""> | **NeuralSnap** | `SN-8` | 1.9.0 | Screenshot tool on a global shortcut: a region, a window or the screen; arrows, text, pixelate, pin |
+| <img src="apps/neuralhub/icon.png" width="44" alt=""> | **NeuralHub** | `HB-4` | 1.9.0 | Project hub for the Claude desktop app: every project in large type, the ones waiting for your answer first, and a box to answer without opening Claude |
 
-The series itself is versioned as a whole: **Neural Series 1.8.1, codename "Taksim"**, built on Electron 44.5.1.
+The series itself is versioned as a whole: **Neural Series 1.9.0, codename "Uskudar"**, built on Electron 44.5.1.
 See [Versions](#versions) and the [changelog](CHANGELOG.md).
 
 > [!NOTE]
@@ -86,11 +87,11 @@ See [Versions](#versions) and the [changelog](CHANGELOG.md).
 **Requirements:** Windows 10 or 11 (64-bit), about 1.7 GB of disk space. The apps carry their own typefaces and work
 offline; NeuralWeb needs a connection to browse, of course, and to refresh its blocking lists.
 
-1. Download **`Neural-Setup-1.8.1.exe`** from the [latest release](https://github.com/yigitcakmakci/neural-series/releases/latest).
+1. Download **`Neural-Setup-1.9.0.exe`** from the [latest release](https://github.com/yigitcakmakci/neural-series/releases/latest).
 2. Run it. The setup is not code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Choose
    **More info → Run anyway**. You can compare the file's SHA-256 with the one in the release notes first:
    ```powershell
-   Get-FileHash .\Neural-Setup-1.8.1.exe -Algorithm SHA256
+   Get-FileHash .\Neural-Setup-1.9.0.exe -Algorithm SHA256
    ```
 3. Follow the wizard: pick the apps and the folder (default `%USERPROFILE%\Neural`), choose how far the apps may hook
    into Windows, then which apps start with Windows and whether to check for new versions (*Seçenekler*, Options).
@@ -114,6 +115,7 @@ offline; NeuralWeb needs a connection to browse, of course, and to refresh its b
 | Change Windows icons (*Windows simgelerini değiştir*) | off | This PC, Recycle Bin, Network and the user folder get Neural icons |
 | Start NeuralDeck with Windows (*NeuralDeck: açılışta başlat*, on the options page) | off | The palette waits in the background from sign-in, ready on `Alt+Space` |
 | Start NeuralSnap with Windows (*NeuralSnap: açılışta başlat*, on the options page) | on | NeuralSnap waits in the background from sign-in, ready on `Ctrl+Alt+S` |
+| Start NeuralHub with Windows (*NeuralHub: açılışta başlat*, on the options page) | off | NeuralHub waits in the background from sign-in, ready on `Ctrl+Alt+P` |
 | Check for new versions (*Yeni sürümleri denetle*, on the options page) | on | Once a day the apps ask GitHub for the latest release and tell you when a new one is out (see [New versions](#updates)) |
 
 **Updating.** Run a newer setup; it finds the existing installation, keeps your options and never touches your
@@ -131,7 +133,7 @@ and personal data).
 | What | Where |
 |---|---|
 | Programs | `%USERPROFILE%\Neural\<App>\Program` (shared runtime in `Neural\Ortak\Electron`) |
-| Settings and personal data | `%APPDATA%\NeuralCalc KX-9`, `%APPDATA%\NeuralPad`, `%APPDATA%\NeuralNav`, `%APPDATA%\NeuralTerm`, `%APPDATA%\NeuralWeb`, `%APPDATA%\NeuralView`, `%APPDATA%\NeuralDeck`, `%APPDATA%\NeuralPulse`, `%APPDATA%\NeuralSnap`, and the series' theme, language and update files in `%APPDATA%\NeuralSeries` |
+| Settings and personal data | `%APPDATA%\NeuralCalc KX-9`, `%APPDATA%\NeuralPad`, `%APPDATA%\NeuralNav`, `%APPDATA%\NeuralTerm`, `%APPDATA%\NeuralWeb`, `%APPDATA%\NeuralView`, `%APPDATA%\NeuralDeck`, `%APPDATA%\NeuralPulse`, `%APPDATA%\NeuralSnap`, `%APPDATA%\NeuralHub`, and the series' theme, language and update files in `%APPDATA%\NeuralSeries` |
 | Screenshots | `Pictures\NeuralSnap` (NeuralSnap saves every capture there unless you switch it off) |
 | Shortcuts to those data folders | `%USERPROFILE%\Neural\Veriler` |
 | Uninstaller | `%USERPROFILE%\Neural\Ortak\NeuralKaldir.exe` |
@@ -146,13 +148,13 @@ The switches are Turkish, whatever the interface language.
 
 ```powershell
 # install everything silently with the default options
-.\Neural-Setup-1.8.1.exe /sessiz
+.\Neural-Setup-1.9.0.exe /sessiz
 
 # pick apps, options and folder; write a log
-.\Neural-Setup-1.8.1.exe /sessiz /uygulamalar:NeuralWeb,NeuralTerm /secenekler:baslat,web,nt /hedef:D:\Apps\Neural /gunluk:C:\Temp\neural.log
+.\Neural-Setup-1.9.0.exe /sessiz /uygulamalar:NeuralWeb,NeuralTerm /secenekler:baslat,web,nt /hedef:D:\Apps\Neural /gunluk:C:\Temp\neural.log
 
 # install in English, whatever Windows' language (/dil:tr for Turkish)
-.\Neural-Setup-1.8.1.exe /sessiz /dil:en
+.\Neural-Setup-1.9.0.exe /sessiz /dil:en
 
 # uninstall silently (add /veriler to delete settings and personal data too)
 & "$env:USERPROFILE\Neural\Ortak\NeuralKaldir.exe" /kaldir /sessiz
@@ -160,7 +162,7 @@ The switches are Turkish, whatever the interface language.
 
 Options for `/secenekler`: `baslat` (Start menu), `web` (register NeuralWeb), `pad` (NeuralPad in *Open with*),
 `view` (NeuralView in *Open with*), `nt` (NeuralTerm command and menu), `navmenu` (NeuralNav menu), `navvarsayilan` (NeuralNav as default folder opener),
-`izleyici` (Explorer watcher), `deck` (start NeuralDeck with Windows), `snap` (start NeuralSnap with Windows), `simge` (Windows icons), `guncelleme` (check for new
+`izleyici` (Explorer watcher), `deck` (start NeuralDeck with Windows), `snap` (start NeuralSnap with Windows), `hub` (start NeuralHub with Windows), `simge` (Windows icons), `guncelleme` (check for new
 versions). Exit code `0` means success.
 
 </details>
@@ -171,7 +173,7 @@ versions). Exit code `0` means success.
 
 Every app is a frameless window: drag it by the yellow band, resize it from any edge, and use the small black-and-yellow
 buttons on the right of the band to minimize, maximize or close. Each app remembers its window position. NeuralPad,
-NeuralNav, NeuralTerm, NeuralWeb, NeuralView, NeuralPulse and NeuralSnap come with four color themes (NeuralDeck follows them): **Neon**, **Buz** (Ice), **Alarm** and **Gündüz** (Daylight).
+NeuralNav, NeuralTerm, NeuralWeb, NeuralView, NeuralPulse, NeuralSnap and NeuralHub come with four color themes (NeuralDeck follows them): **Neon**, **Buz** (Ice), **Alarm** and **Gündüz** (Daylight).
 
 **One theme for the series.** Pick a theme in any of these apps and the others switch to it within a moment;
 apps that are closed start with it next time. Each app has a *"Temayı seriyle eşitle"* (follow the series theme)
@@ -205,6 +207,7 @@ setup; it is one switch for the whole series, kept in `%APPDATA%\NeuralSeries\up
 | NeuralTerm | `Ctrl`+click a folder or file path in the output / a web address | NeuralNav (with the file selected) / NeuralWeb |
 | NeuralWeb | A finished download: *Aç* (open) / *Klasörde göster* (show in folder) | NeuralView or NeuralPad / NeuralNav |
 | NeuralView | *Show in NeuralNav* (`Ctrl+E`) | NeuralNav |
+| NeuralHub | *Klasör* (Folder) / *Terminal* / *Plan* | NeuralNav / NeuralTerm / NeuralPad |
 | NeuralDeck | `nav`, `term`, `pad`, `view`, `web` and the app names | the app of that command |
 
 Other files still open with their Windows program. When the app a hand-off needs is not installed, Windows takes
@@ -505,11 +508,63 @@ so. On Windows 11 the `Print Screen` key belongs to Windows' own Snipping Tool, 
 
 </details>
 
+### <img src="apps/neuralhub/icon.png" width="28" alt=""> NeuralHub `HB-4`
+
+<p align="center"><img src="docs/images/screenshots/neuralhub.png" alt="NeuralHub HB-4 with demo data: the projects on the left, the selected one on the right" width="85%"></p>
+
+A project hub for people who run several projects with the [Claude](https://claude.com/download) desktop app. Press
+**`Ctrl+Alt+P`** and it opens in the middle of the screen, in large type, with one line per project:
+
+- **What waits for you comes first.** A project whose chat asked you something stands at the top with the question
+  itself; below it come the projects Claude is working on, then the rest, each with how its last chat ended or the next
+  item of its `PLAN.md`.
+- **Write to Claude from here.** Pick a project or one of its chats, type your request and press `Enter`. Claude works
+  in that folder in the background, the answer appears in the same window, and the Claude app stays where it is. When
+  Claude wants to change a file or run a command it asks first, with the whole command or change in front of you:
+  *İzin ver* (Allow) or *İzin verme* (Do not allow). New chats can also be allowed to change files without asking, or to
+  decide by themselves what to ask (*Ayarlar › Yeni sohbetlerde izinler*).
+- **Everything about the project at hand.** The question, the plan, its other chats and the files git has not committed
+  yet; *Klasör*, *Terminal* and *Plan* open the project in NeuralNav, NeuralTerm and NeuralPad.
+- **Made to be read.** No text is smaller than 16 pixels, and `A+` / `A−` scale everything from 80% to 200%.
+- **Your list.** Projects appear by themselves from Claude's chats. You can rename them, hide them, add a folder, or
+  move a chat to another project with a right-click; folders and chats themselves are never changed.
+
+Requests are handed to [Claude Code](https://code.claude.com/docs), Anthropic's own program, which the Claude desktop
+app brings along (a separate installation is used when there is one). It has a sign-in of its own: the first time,
+NeuralHub opens Claude Code's sign-in window, and you sign in there. NeuralHub never sees, stores or passes on your
+sign-in, and requests count towards your own Claude usage. A chat of the Claude app goes on in a copy, because two
+programs writing one chat would lose messages: the original stays as it was, and the copy lives in NeuralHub. An
+approval the Claude app itself is waiting for can only be given there.
+
+For the list it reads the chat records the Claude app keeps on your PC (titles, folders, times, which ones are running
+and the short summary of the last answer), and only while its window is open. Neither those records nor the way
+permissions are asked is a documented interface: a Claude update may change them, and then NeuralHub shows or does less
+until it is adapted. Closing the window leaves it in the notification area, where requests keep running; the setup can
+start it with Windows (off by default). NeuralHub is not made or endorsed by Anthropic.
+
+<details>
+<summary><b>NeuralHub shortcuts</b></summary>
+
+| Action | Keys |
+|---|---|
+| Show / put away, from anywhere | `Ctrl+Alt+P` (can be changed in the menu) |
+| Move through the projects / pick one | `↑` `↓` / `1`–`9` |
+| Write a request for the selected project | `Enter` |
+| Send it / new line | `Enter` / `Shift+Enter` |
+| Rename the project | `F2` |
+| Add a folder | `Ctrl+O` |
+| Larger / smaller / usual size | `Ctrl++` / `Ctrl+-` / `Ctrl+0` |
+| Context menu | `Shift+F10`, the Menu key or right-click |
+| Put the window away | `Esc` |
+| Keyboard shortcuts | `F1` |
+
+</details>
+
 <a id="under-the-hood"></a>
 
 ## `// 05` Under the hood
 
-- **One runtime, nine identities.** All apps run on one copy of Electron 44.5.1 in `Neural\Ortak\Electron`; each app
+- **One runtime, ten identities.** All apps run on one copy of Electron 44.5.1 in `Neural\Ortak\Electron`; each app
   folder holds NTFS hard links to it, so the runtime takes disk space once. Every app gets its own copy of
   `electron.exe` with its own icon, name and version written in through the Windows resource API, and its own
   AppUserModelID, so the taskbar groups and pins it as a separate program.
@@ -531,7 +586,7 @@ so. On Windows 11 the `Print Screen` key belongs to Windows' own Snipping Tool, 
 ```text
 neural-series/
 ├─ .github/workflows/    the build on GitHub Actions (every push; draft releases for version tags)
-├─ apps/                 the nine apps (Electron main and renderer code, C# helpers, icons)
+├─ apps/                 the ten apps (Electron main and renderer code, C# helpers, icons)
 │  ├─ neuralcalc/        KX-9
 │  ├─ neuralpad/         NP-7
 │  ├─ neuralnav/         NV-4
@@ -541,6 +596,7 @@ neural-series/
 │  ├─ neuraldeck/        DK-0
 │  ├─ neuralpulse/       PL-2
 │  ├─ neuralsnap/        SN-8
+│  ├─ neuralhub/         HB-4
 │  └─ shared/            code the apps share (theme, language, hand-offs, update check, NeuralCalc's engine)
 ├─ installer/src/        setup and uninstaller (C#)
 ├─ assets/windows-icons/ optional icon set for This PC, Recycle Bin, Network, user folder
@@ -566,7 +622,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 `build.ps1` restores the exact dependency versions from the lock files (Electron, xterm.js, the typefaces from
 [Fontsource](https://fontsource.org/), the Ghostery ad blocker), stages every app as the setup installs it in
 `out\stage` (with its `fonts\` folder), compiles the helpers and the setup, and writes
-`out\Neural-Setup-1.8.1.exe` together with its SHA-256. Run it with `-SkipNpm` to reuse the existing `node_modules`.
+`out\Neural-Setup-1.9.0.exe` together with its SHA-256. Run it with `-SkipNpm` to reuse the existing `node_modules`.
 
 **On GitHub.** The same build runs on [GitHub Actions](https://github.com/yigitcakmakci/neural-series/actions/workflows/build.yml)
 for every push and pull request, followed by the unit tests; the setup and its release notes are kept with the run
@@ -576,7 +632,7 @@ for 14 days. A version tag also opens a draft release with the setup, its SHA-25
 To try a build without touching your Windows settings, install it in test mode:
 
 ```powershell
-.\out\Neural-Setup-1.8.1.exe /test /hedef:$env:TEMP\neural-test\Neural
+.\out\Neural-Setup-1.9.0.exe /test /hedef:$env:TEMP\neural-test\Neural
 ```
 
 Other tools: `tools\make-icons.ps1` redraws every icon, `node tools\make-fonts-css.js` rewrites the font style sheets
@@ -592,7 +648,8 @@ Build first: the README images and some tests use `out\`.
 
 | Release | Codename | Date | Notes |
 |---|---|---|---|
-| **1.8.1** | **Taksim** | 2027-01-01 | Copying pictures works again in NeuralSnap and NeuralView; NeuralWeb clears a copied password from the clipboard |
+| **1.9.0** | **Uskudar** | 2027-01-01 | New unit: the NeuralHub HB-4 project hub for the Claude desktop app |
+| 1.8.1 | Taksim | 2027-01-01 | Copying pictures works again in NeuralSnap and NeuralView; NeuralWeb clears a copied password from the clipboard |
 | 1.8.0 | Taksim | 2026-11-11 | New unit: the NeuralSnap SN-8 screenshot tool, and NeuralDeck's `snap` command |
 | 1.7.0 | Moda | 2026-11-11 | New unit: the NeuralPulse PL-2 system monitor, and NeuralDeck's `cpu` command |
 | 1.6.0 | Ortakoy | 2026-11-10 | New versions: a once-a-day check and a notification, with a switch in every app and the setup |
@@ -606,17 +663,18 @@ Build first: the README images and some tests use `out\`.
 | 1.0.1 | Neo-Istanbul | 2026-10-22 | Bundled typefaces: the apps no longer load fonts from Google Fonts |
 | 1.0.0 | Neo-Istanbul | 2026-10-22 | First public release: five apps, the setup and uninstaller |
 
-| Unit | Model | 1.0.0 | 1.0.1 | 1.1.0 | 1.1.1 | 1.2.0 | 1.2.1 | 1.3.0 | 1.4.0 | 1.5.0 | 1.6.0 | 1.7.0 | 1.8.0 | 1.8.1 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| NeuralCalc | `KX-9` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralPad | `NP-7` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralNav | `NV-4` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralTerm | `NT-5` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralWeb | `NW-1` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralView | `VW-3` | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralDeck | `DK-0` | | | | | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralPulse | `PL-2` | | | | | | | | | | | ✔ | ✔ | ✔ |
-| NeuralSnap | `SN-8` | | | | | | | | | | | | ✔ | ✔ |
+| Unit | Model | 1.0.0 | 1.0.1 | 1.1.0 | 1.1.1 | 1.2.0 | 1.2.1 | 1.3.0 | 1.4.0 | 1.5.0 | 1.6.0 | 1.7.0 | 1.8.0 | 1.8.1 | 1.9.0 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| NeuralCalc | `KX-9` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralPad | `NP-7` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralNav | `NV-4` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralTerm | `NT-5` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralWeb | `NW-1` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralView | `VW-3` | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralDeck | `DK-0` | | | | | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralPulse | `PL-2` | | | | | | | | | | | ✔ | ✔ | ✔ | ✔ |
+| NeuralSnap | `SN-8` | | | | | | | | | | | | ✔ | ✔ | ✔ |
+| NeuralHub | `HB-4` | | | | | | | | | | | | | | ✔ |
 
 Version numbers follow [Semantic Versioning](https://semver.org/). Every major and minor release gets a codename from
 the map of Neo-Istanbul; patch releases (1.0.x, 1.1.x, 1.2.x, ...) keep the codename of their line. Details are in the
@@ -631,9 +689,14 @@ the map of Neo-Istanbul; patch releases (1.0.x, 1.1.x, 1.2.x, ...) keep the code
   `api.github.com` for the series' latest release, with a generic User-Agent and nothing about you or your PC. GitHub
   sees the request's IP address, as with any visit. Switch it off in the setup or in any app (*Check for new versions*);
   then NeuralCalc, NeuralPad, NeuralNav, NeuralTerm, NeuralView, NeuralDeck, NeuralPulse and NeuralSnap connect to
-  nothing at all. NeuralPulse reads the process list and the performance counters on your PC only.
+  nothing at all, and NeuralHub to nothing until you send a request. NeuralPulse reads the process list and the performance counters on your PC only.
 - NeuralSnap's screenshots stay on your PC: they go to the clipboard and, unless you switch it off, to
   `Pictures\NeuralSnap`. The frozen screen it shows while you select is held in memory and never kept on disk.
+- NeuralHub reads, on your PC only, the chat records of the Claude desktop app (title, folder, time, the summary of the
+  last answer), the `PLAN.md` of your projects and what `git` says about their folders. It never writes to the Claude
+  app's files. A request you send goes to Claude through Claude Code, under your own sign-in there, together with what
+  Claude reads in that folder and, when you carry on a chat, that chat; nothing is sent before you press send. The
+  requests and answers are kept in `%APPDATA%\NeuralHub` and, as with any Claude Code chat, in `%USERPROFILE%\.claude`.
 - The typefaces are bundled with the apps, so no font is ever fetched from the internet. NeuralView reads your pictures
   and their EXIF data on your PC only. The series' theme, language and update state are small local files in
   `%APPDATA%\NeuralSeries`.

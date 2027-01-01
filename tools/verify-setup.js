@@ -101,10 +101,10 @@ async function suites(files, env) {
   check(!exes.length, "every program's exe carries the version", exes.join(", "));
   const links = walk(path.join(root, "_test", "Baslat")).filter((f) => f.endsWith(".lnk"));
   check(links.length === pack.apps.length, `${links.length} Start menu shortcuts`, links.join(", "));
-  check(/NeuralSnap\.exe" --arka-plan$/.test(regValue(RUN, "NeuralSnap") || "") && line("NeuralSnapBaslangic") === "1" && !regValue(RUN, "NeuralDeck"), "NeuralSnap starts with Windows by default, NeuralDeck does not");
+  check(/NeuralSnap\.exe" --arka-plan$/.test(regValue(RUN, "NeuralSnap") || "") && line("NeuralSnapBaslangic") === "1" && !regValue(RUN, "NeuralDeck") && !regValue(RUN, "NeuralHub") && line("NeuralHubBaslangic") === "0", "NeuralSnap starts with Windows by default, NeuralDeck and NeuralHub do not");
   const env = { NEURAL_ROOT: root, NEURAL_THEME_FILE: path.join(BOX, "theme.json") };
   await suites(["neuralnav/test-nav", "neuralterm/test-term"], env);
-  check(run(SETUP, ["/sessiz", "/test", `/hedef:${root}`, "/secenekler:baslat,pad,navmenu,nt,web,view,guncelleme"]) === 0 && !regValue(RUN, "NeuralSnap"), "switching the option off removes the sign-in entry");
+  check(run(SETUP, ["/sessiz", "/test", `/hedef:${root}`, "/secenekler:baslat,pad,navmenu,nt,web,view,hub,guncelleme"]) === 0 && !regValue(RUN, "NeuralSnap") && /NeuralHub\.exe" --arka-plan$/.test(regValue(RUN, "NeuralHub") || ""), "switching an option off removes its sign-in entry, switching NeuralHub's on adds one");
   await uninstall(root);
 
   if (FROM) {

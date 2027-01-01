@@ -10,7 +10,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { spawn, execFileSync } = require("child_process");
-const { sleep, waitTarget, attach } = require("../../tools/cdp");
+const { sleep, waitTarget, attach, loaded } = require("../../tools/cdp");
 
 const ROOT = path.join(__dirname, "..", "..");
 const APP = path.join(ROOT, "apps", "neuralpulse");
@@ -73,7 +73,7 @@ const PRELUDE = `
     const env = { ...process.env, NEURALPULSE_PROFILE: path.join(OUT, "profile"), NEURALPULSE_SENSOR: SENSOR, NEURAL_THEME_FILE: THEME, NEURAL_ROOT: FAKE, NEURAL_TEST_LAUNCH: LOG, NEURALPULSE_TEST_INACTIVE: "1" };
     delete env.NEURALPULSE_DEMO;
     const app = startApp(PORT, env);
-    const c = await attach(await waitTarget(PORT, (t) => /index\.html/.test(t.url), 30000));
+    const c = await loaded(await attach(await waitTarget(PORT, (t) => /index\.html/.test(t.url), 30000)));
     const run = (body) => c.evaluate(PRELUDE + body);
     const key = async (k, code, vk, modifiers = 0) => {
       await c.call("Input.dispatchKeyEvent", { type: "rawKeyDown", key: k, code, windowsVirtualKeyCode: vk, modifiers });
@@ -235,7 +235,7 @@ const PRELUDE = `
     fs.writeFileSync(enLang, JSON.stringify({ language: "en", changedAt: Date.now(), by: "test" }));
     const envEn = { ...env, NEURAL_LANG_FILE: enLang, NEURALPULSE_PROFILE: path.join(OUT, "profile-en"), NEURALPULSE_DEMO: "1" };
     startApp(PORT_EN, envEn);
-    const e = await attach(await waitTarget(PORT_EN, (t) => /index\.html/.test(t.url), 30000));
+    const e = await loaded(await attach(await waitTarget(PORT_EN, (t) => /index\.html/.test(t.url), 30000)));
     r = await e.evaluate(PRELUDE + `await wait(() => rows().length > 5);
       const texts = []; const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n; (n = walk.nextNode());) if (n.nodeValue.trim() && !n.parentElement.closest('script, style')) texts.push(n.nodeValue.trim());

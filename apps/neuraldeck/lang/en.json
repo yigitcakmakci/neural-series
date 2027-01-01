@@ -93,6 +93,7 @@
   "err.overflow": "OVERFLOW",
   "prog.pulse": "System monitor",
   "prog.snap": "Screenshot tool",
+  "prog.hub": "Project hub",
   "cmd.cpu.usage": "cpu",
   "cmd.cpu.title": "System load",
   "cmd.cpu.what": "CPU, memory and the busiest processes",

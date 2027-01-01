@@ -4,6 +4,33 @@ All notable changes to Neural Series are listed here. Versions follow [Semantic 
 Every major and minor release carries a codename from the map of Neo-Istanbul; patch releases keep the codename of
 their line.
 
+## 1.9.0 "Uskudar" (2027-01-01)
+
+A new unit joins the series: **NeuralHub HB-4**, a project hub for the Claude desktop app. All ten apps are at 1.9.0.
+Run the new setup over an existing installation; options, settings and personal data are kept.
+
+### Added
+
+- **NeuralHub:** `Ctrl+Alt+P` opens a window in the middle of the screen with every project in large type: the ones
+  whose chat waits for your answer first, with the question, then the ones Claude is working on, then the rest with how
+  their last chat ended or the next item of their `PLAN.md`.
+  - Write a request for a project or one of its chats and Claude works on it in the background, without the Claude app
+    coming to the front; the answer appears in the same window. Claude asks before it changes a file or runs a command.
+    This uses Claude Code, which the Claude app brings along, and its own sign-in; a chat of the app goes on in a copy.
+  - The folder, a terminal and `PLAN.md` open in NeuralNav, NeuralTerm and NeuralPad; the files git has not committed are
+    counted.
+  - No text is smaller than 16 pixels; `A+` and `A−` scale the whole window from 80% to 200%.
+  - Projects come from Claude's chats by themselves; rename, hide or add them, and move a chat to another project.
+  - It only reads the Claude app's records on your PC, and nothing while its window is closed.
+  - The four themes of the series, Turkish and English, the keyboard throughout.
+- **NeuralDeck** finds NeuralHub by name, model code and description, and lists all ten programs when it opens.
+- **Setup:** an option to start NeuralHub with Windows (off by default; `hub` in `/secenekler`).
+
+### Changed
+
+- **Setup:** the apps page lists the programs in two columns. The size beside each name is gone, as most of it was the
+  shared runtime counted once per program; the space needed is still in the bar below.
+
 ## 1.8.1 "Taksim" (2027-01-01)
 
 All nine apps are at 1.8.1. Run the new setup over an existing installation; options, settings and personal data are
