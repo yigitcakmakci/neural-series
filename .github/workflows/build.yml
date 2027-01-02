@@ -48,7 +48,7 @@ jobs:
             'tests/shared/test-i18n.js', 'tests/shared/test-language.js', 'tests/shared/test-handoff.js',
             'tests/shared/test-theme-sync.js', 'tests/shared/test-release-notes.js', 'tests/shared/test-update-check.js',
             'tests/neuralterm/test-links.js',
-            'tests/neuraldeck/test-commands.js', 'tests/neuralnav/test-ops.js', 'tests/neuralweb/test-store.js',
+            'tests/neuraldeck/test-commands.js', 'tests/neuralnav/test-ops.js', 'tests/neuralweb/test-store.js', 'tests/neuralweb/test-translate.js --unit',
             'tests/neuralview/test-meta.js', 'tests/neuralpulse/test-sensor.js',
             'tests/neuralsnap/test-annotate.js', 'tests/neuralhub/test-data.js', 'tests/shared/test-clipboard.js --static'
           )

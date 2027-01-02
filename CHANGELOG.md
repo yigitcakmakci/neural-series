@@ -4,6 +4,27 @@ All notable changes to Neural Series are listed here. Versions follow [Semantic 
 Every major and minor release carries a codename from the map of Neo-Istanbul; patch releases keep the codename of
 their line.
 
+## 1.10.0 "Balat" (2027-01-02)
+
+NeuralWeb translates pages. All eleven apps are at 1.10.0. Run the new setup over an existing installation; options,
+settings and personal data are kept.
+
+### Added
+
+- **NeuralWeb, page translation:** on a page in another language a bar names the language and offers to translate it into
+  the language of the interface. Google Translate shows the page in the same tab; links in it stay translated, and a
+  button in the address bar leads back to the original. The command is also in the menu and the right-click menu.
+- **NeuralWeb, selected text:** the right-click menu opens the selection in Google Translate.
+- **Settings → Translation:** the bar can be switched off, and the languages and sites it does not ask about are listed
+  there. A private window leaves no site in that list.
+
+### Privacy
+
+- The language of a page is worked out on your PC, from a sample of its text. Nothing goes to Google until you choose to
+  translate; then Google gets the page's address and opens it itself. Addresses of your own PC and network, and addresses
+  with a password in them, are never offered.
+- NeuralWeb does not offer to save passwords typed into a translated page.
+
 ## 1.9.0 "Uskudar" (2027-01-01)
 
 Two new units join the series, both for the Claude desktop app: **NeuralHub HB-4**, a project hub, and **NeuralKarf

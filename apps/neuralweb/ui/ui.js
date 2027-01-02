@@ -287,6 +287,7 @@ function appMenu() {
     "-",
     { label: T("menu.print"), key: "Ctrl+P", disabled: !t, run: () => nw.cmd("print") },
     { label: T("menu.find"), key: "Ctrl+F", run: () => nw.cmd("find") },
+    { label: T(t && t.translate && t.translate.state === "on" ? "tr.back" : "tr.go"), disabled: !t || !t.translate, run: () => nw.cmd("translate") },
     { label: T("menu.theme"), sub: [
       ...THEMES.map(([id, name]) => ({ label: name, checked: state.theme === id, run: () => nw.cmd("theme", id) })),
       "-",
@@ -609,6 +610,29 @@ nw.on("bookmarks", (data) => {
   $("#star").classList.toggle("on", !!(t && t.url && findMark(t.url)));
 });
 
+/* ============================================================ page translation */
+// The bar asks on a page in another language; the chip in the address bar works on any page, and leads back from a
+// translated one (Google draws its own strip at the top of those).
+const langName = (() => { let names = null; try { names = new Intl.DisplayNames([T.locale], { type: "language" }); } catch (e) { /* codes then */ } return (id) => { try { return names.of(id); } catch (e) { return id; } }; })();
+function renderTranslate(t) {
+  const s = (t && t.translate) || null, offer = !!s && s.state === "offer", on = !!s && s.state === "on";
+  const chip = $("#tr-chip");
+  chip.hidden = !(on || (s && s.lang));
+  chip.textContent = T(on ? "tr.chip.back" : "tr.chip");
+  chip.title = on ? T("tr.back.title") : T("tr.go.title");
+  $("#trbar").hidden = !offer;
+  if (!offer) return;
+  const name = langName(s.lang);
+  $("#tr-text").textContent = T("tr.offer", { lang: name });
+  $("#tr-text").title = T("tr.go.title");
+  $("#tr-never-lang").textContent = T("tr.never-lang", { lang: name });
+}
+$("#tr-chip").addEventListener("click", () => nw.cmd("translate"));
+$("#tr-go").addEventListener("click", () => nw.cmd("translate"));
+$("#tr-never-lang").addEventListener("click", () => nw.cmd("translateNever", "lang"));
+$("#tr-never-site").addEventListener("click", () => nw.cmd("translateNever", "site"));
+$("#tr-close").addEventListener("click", () => nw.cmd("translateHide"));
+
 /* ============================================================ find in page */
 const findInput = $("#find-input");
 function openFind() {
@@ -745,6 +769,7 @@ function render() {
   const zoom = t ? t.zoom : 100;
   $("#zoom-chip").hidden = zoom === 100;
   $("#zoom-chip").textContent = T("zoom.pct", { n: zoom });
+  renderTranslate(t);
   $("#st-zoom").hidden = zoom === 100;
   $("#st-zoom").textContent = T("status.zoom", { n: zoom });
   $("#st-sec").textContent = { secure: "HTTPS", insecure: "HTTP", internal: "NW-1", file: T("status.file"), empty: T("status.ready"), other: "—" }[sec] || "—";

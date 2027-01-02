@@ -8,6 +8,7 @@ const path = require("path");
 const { Store, hostOf } = require("./store");
 const { Shield, bareHost } = require("./shield");
 const { Vault, originOf: loginOrigin } = require("./passwords");
+const translation = require("./translate");
 // Shared with the series: next to main.js when installed, in apps\shared when run from source.
 const sharedFile = (name) => (fs.existsSync(path.join(__dirname, `${name}.js`)) ? path.join(__dirname, `${name}.js`) : path.join(__dirname, "..", "shared", `${name}.js`));
 const shared = (name) => require(sharedFile(name));
@@ -40,6 +41,7 @@ let store = null;
 let shield = null;
 let vault = null;
 let themeSync = null;
+let tr = null; // page translation into the interface language (translate.js), made once the language is known
 let lastCsv = null; // the password CSV last imported, which the passwords page may move to the recycle bin
 const windows = new Set();
 let winSeq = 0;
@@ -371,7 +373,7 @@ function attachTab(w, tab) {
   const wc = tab.wc;
   wc.setWindowOpenHandler((d) => windowOpen(w, tab, d));
   wc.on("did-start-loading", () => { tab.loading = true; pushState(w); });
-  wc.on("did-stop-loading", () => { tab.loading = false; tab.navUrl = null; pushState(w); });
+  wc.on("did-stop-loading", () => { tab.loading = false; tab.navUrl = null; pushState(w); guessLanguage(w, tab); });
   // A freshly loaded page grabs the keyboard; on the new tab page it belongs in the address bar.
   wc.on("did-finish-load", () => {
     if (w.activeId === tab.id && isNewTab(wc.getURL()) && w.win.isFocused() && !w.popup) focusOmnibox(w);
@@ -379,6 +381,9 @@ function attachTab(w, tab) {
   wc.on("did-start-navigation", (details) => {
     if (!details.isMainFrame || details.isSameDocument) return;
     tab.pageTitle = null;
+    tab.lang = null;
+    tab.trHidden = !!tab.trReturning; // back from a translation: do not ask again at once
+    tab.trReturning = false;
     tab.blocked = 0;
     tab.blockedHosts = new Map();
     if (w.popup && w.popup.spec.kind === "accounts" && w.popup.spec.tabId === tab.id) closePopup(w);
@@ -607,7 +612,39 @@ function tabState(t) {
     internal: isInternal(url),
     blocked: t.blocked || 0,
     shield: shieldStateOf(url),
+    translate: translateStateOf(t),
   };
+}
+
+/* ============================================================ page translation (translate.js) */
+// "offer": a page in another language, and the bar may ask; "can": the button and menus work; "on": a translated page.
+function translateStateOf(t) {
+  if (!tr || t.error || t.crashed || t.pendingUrl) return null;
+  if (tr.isTranslated(t.url)) return { state: "on" };
+  if (!tr.canTranslate(t.url)) return null;
+  const foreign = !!t.lang && t.lang !== tr.target;
+  return { state: foreign && !t.trHidden && mayOffer(t) ? "offer" : "can", lang: foreign ? t.lang : null };
+}
+function mayOffer(t) {
+  const found = findTab(t.wc);
+  return store.s.translateOffer !== false && !store.s.translateNeverLangs.includes(t.lang) && !store.s.translateNeverSites.includes(hostOf(t.url)) && !(found && found.w.trNever && found.w.trNever.has(hostOf(t.url)));
+}
+// The language of a loaded page, guessed from a sample of its text inside NeuralWeb; the sample goes nowhere.
+async function guessLanguage(w, tab) {
+  const url = tab.wc.getURL(); // tab.url may still be the page before: a quick page stops loading before did-navigate
+  if (!tr || store.s.translateOffer === false || !tr.canTranslate(url)) return;
+  try {
+    const r = await tab.wc.executeJavaScriptInIsolatedWorld(1077, [{ code: translation.SAMPLE }]);
+    if (tab.wc.isDestroyed() || tab.wc.getURL() !== url) return;
+    const lang = translation.detect(r && r.text, r && r.lang);
+    if (lang && lang !== tab.lang) { tab.lang = lang; pushState(w); }
+  } catch (e) { /* the page is gone, or runs no scripts */ }
+}
+function translatePage(w, tab) {
+  if (!tab || !tr) return;
+  const url = tab.url;
+  if (tr.isTranslated(url)) { const back = tr.original(url); if (back && /^https?:/i.test(back)) { tab.trReturning = true; navigate(w, tab, back); } return; }
+  if (tr.canTranslate(url)) navigate(w, tab, tr.pageUrl(url));
 }
 function pushState(w) {
   if (w.statePending) return;
@@ -692,7 +729,7 @@ ipcMain.on("pw:submit", (e, c) => {
   const s = loginSender(e);
   if (!s || !c) return;
   const { w, t, origin } = s;
-  if (w.priv || store.s.passwordsOffer === false || vault.isNever(origin)) return;
+  if (w.priv || store.s.passwordsOffer === false || vault.isNever(origin) || tr.isTranslated(t.url)) return;
   let username = String(c.username || "").slice(0, 300);
   const password = String(c.password || "");
   if (!password || password.length > 1000) return;
@@ -876,6 +913,7 @@ function contextMenu(w, tab, p) {
     const s = p.selectionText.trim().replace(/\s+/g, " ");
     add(T("edit.copy"), () => wc.copy(), { key: "Ctrl+C" });
     add(T("ctx.search", { text: s.length > 28 ? s.slice(0, 28) + "…" : s }), () => createTab(w, { url: googleSearch(s), index: w.tabs.indexOf(tab) + 1 }));
+    if (tr) add(T("ctx.translate-text"), () => createTab(w, { url: tr.textUrl(p.selectionText.trim()), index: w.tabs.indexOf(tab) + 1 }));
     sep();
   }
   if (!p.linkURL && !p.isEditable && !p.selectionText && p.mediaType === "none") {
@@ -883,6 +921,8 @@ function contextMenu(w, tab, p) {
     add(T("nav.forward"), () => wc.navigationHistory.goForward(), { disabled: !wc.navigationHistory.canGoForward(), key: T("key.alt-right") });
     add(T("nav.reload"), () => wc.reload(), { key: "Ctrl+R" });
     sep();
+    const t9n = translateStateOf(tab);
+    if (t9n) { add(T(t9n.state === "on" ? "tr.back" : "tr.go"), () => translatePage(w, tab)); sep(); }
     add(T("menu.print"), () => wc.print(), { key: "Ctrl+P" });
     if (/^https?:/i.test(wc.getURL())) add(T("menu.view-source"), () => createTab(w, { url: "view-source:" + wc.getURL(), index: w.tabs.indexOf(tab) + 1 }), { key: "Ctrl+U" });
     sep();
@@ -1096,6 +1136,17 @@ function run(w, name, arg) {
       clipboard.readText().then((text) => { if (tab && !tab.wc.isDestroyed()) navigate(w, tab, text.trim()); }).catch(() => {});
       return;
     case "findStop": if (tab) tab.wc.stopFindInPage("keepSelection"); return;
+    case "translate": return translatePage(w, tab);
+    case "translateHide": if (tab) { tab.trHidden = true; pushState(w); } return;
+    case "translateNever": {
+      if (!tab) return;
+      if (arg === "lang" && tab.lang) store.set("translateNeverLangs", [...new Set([...store.s.translateNeverLangs, tab.lang])]);
+      // a private window leaves no list of the sites visited in it
+      if (arg === "site") { if (w.priv) (w.trNever = w.trNever || new Set()).add(hostOf(tab.url)); else store.set("translateNeverSites", [...new Set([...store.s.translateNeverSites, hostOf(tab.url)])]); }
+      for (const x of windows) pushState(x);
+      broadcastPages("settings");
+      return;
+    }
     case "print": if (tab) tab.wc.print(); return;
     case "viewSource": if (tab && /^https?:/i.test(tab.url)) createTab(w, { url: "view-source:" + tab.url, index: w.tabs.indexOf(tab) + 1 }); return;
     case "devtools": if (tab) { if (tab.wc.isDevToolsOpened()) tab.wc.closeDevTools(); else tab.wc.openDevTools({ mode: "detach" }); } return;
@@ -1218,7 +1269,7 @@ const pageApi = {
   settings: (ctx) => ({ ...store.s, versions: versions(), priv: ctx.w.priv }),
   setSetting: (ctx, key, value) => {
     const ok = { theme: ["neon", "ice", "alarm", "daylight"], startup: ["restore", "newtab"] };
-    if (ok[key] ? !ok[key].includes(value) : !["showBookmarksBar", "askDownloadPath", "passwordsOffer", "syncTheme"].includes(key)) return false;
+    if (ok[key] ? !ok[key].includes(value) : !["showBookmarksBar", "askDownloadPath", "passwordsOffer", "syncTheme", "translateOffer"].includes(key)) return false;
     store.set(key, ok[key] ? value : !!value);
     if (key === "theme" && store.s.syncTheme) themeSync.write(value);
     if (key === "syncTheme" && store.s.syncTheme) {
@@ -1230,6 +1281,12 @@ const pageApi = {
     for (const w of windows) { pushState(w); send(w.overlay.webContents, "theme", store.s.theme); }
     broadcastPages("settings");
     return true;
+  },
+  translateForget: (ctx, kind, value) => {
+    const key = kind === "lang" ? "translateNeverLangs" : "translateNeverSites";
+    store.set(key, store.s[key].filter((x) => x !== value));
+    for (const w of windows) pushState(w);
+    return { langs: store.s.translateNeverLangs, sites: store.s.translateNeverSites };
   },
   chooseDownloadDir: async (ctx) => {
     const r = await dialog.showOpenDialog(ctx.w.win, { title: T("dlg.download-folder"), defaultPath: store.s.downloadDir, properties: ["openDirectory", "createDirectory"] });
@@ -1467,6 +1524,8 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     L = language.load({ appDir: __dirname, name: "NeuralWeb", systemLanguages: app.getPreferredSystemLanguages() });
+    // Tests translate at a local server, and only with a test profile.
+    tr = translation.create({ target: L.lang, entry: (process.env.NEURALWEB_PROFILE && process.env.NEURALWEB_TEST_TRANSLATE) || undefined });
     L.wire(ipcMain);
     // New versions of the series: checked after startup and every few hours, once a day for all programs together.
     const updates = shared("update-check").create({ name: "NeuralWeb", version: app.getVersion(), t: T });

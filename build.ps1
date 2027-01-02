@@ -139,7 +139,7 @@ Copy-Item "$xterm\xterm\LICENSE" "$term\vendor\xterm-LICENSE.txt"
 
 # NeuralWeb NW-1, with the ad blocker and the password manager's helpers (DPAPI for the Edge import, Windows Hello)
 $web = "$stage\apps\NeuralWeb"
-Copy-Files "$apps\neuralweb" $web @('main.js', 'store.js', 'shield.js', 'passwords.js', 'preload-ui.js', 'preload-page.js', 'package.json', 'icon.png', 'neuralweb.ico')
+Copy-Files "$apps\neuralweb" $web @('main.js', 'store.js', 'shield.js', 'passwords.js', 'translate.js', 'preload-ui.js', 'preload-page.js', 'package.json', 'icon.png', 'neuralweb.ico')
 Copy-Item $webModules "$web\node_modules" -Recurse
 foreach ($sub in 'ui', 'pages') { Copy-Item "$apps\neuralweb\$sub" "$web\$sub" -Recurse }
 Copy-Item "$apps\neuralweb\ui\theme.css" "$web\pages\theme.css" -Force

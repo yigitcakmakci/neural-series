@@ -39,6 +39,7 @@
             <span id="sec-label"></span>
           </button>
           <input id="omni" type="text" spellcheck="false" autocomplete="off" aria-label="Adres ve arama çubuğu" placeholder="Google'da ara veya adres yaz" data-i18n-aria-label="omni.aria" data-i18n-placeholder="omni.placeholder">
+          <button class="zoom-chip tr-chip" id="tr-chip" type="button" hidden></button>
           <button class="zoom-chip" id="zoom-chip" type="button" title="Yakınlaştırma" data-i18n-title="zoom.title" hidden></button>
           <button class="star" id="star" type="button" title="Bu sekmeyi yer imlerine ekle (Ctrl+D)" aria-label="Yer imi" data-i18n-title="star.add" data-i18n-aria-label="star.aria"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.8 3.9 4.2.5-3.1 2.9.8 4.2L8 11.4l-3.7 2.1.8-4.2L2 6.4l4.2-.5z"/></svg></button>
         </div>
@@ -67,6 +68,15 @@
         <button class="tb small" id="find-prev" type="button" title="Önceki (Shift+Enter)" aria-label="Önceki" data-i18n-title="find.prev.title" data-i18n-aria-label="find.prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg></button>
         <button class="tb small" id="find-next" type="button" title="Sonraki (Enter)" aria-label="Sonraki" data-i18n-title="find.next.title" data-i18n-aria-label="find.next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         <button class="tb small" id="find-close" type="button" title="Kapat (Esc)" aria-label="Kapat" data-i18n-title="find.close.title" data-i18n-aria-label="win.close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+
+      <div class="trbar" id="trbar" role="region" aria-label="Çeviri" data-i18n-aria-label="tr.title" hidden>
+        <span class="find-label" aria-hidden="true" data-i18n="tr.label">ÇEVİRİ</span>
+        <span class="tr-text" id="tr-text"></span>
+        <button class="btn primary" id="tr-go" type="button" data-i18n="tr.go">Türkçeye çevir</button>
+        <button class="btn" id="tr-never-lang" type="button"></button>
+        <button class="btn" id="tr-never-site" type="button" data-i18n="tr.never-site">Bu sitede sorma</button>
+        <button class="tb small" id="tr-close" type="button" title="Kapat" aria-label="Kapat" data-i18n-title="win.close" data-i18n-aria-label="win.close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
 
       <main class="stage" id="stage">

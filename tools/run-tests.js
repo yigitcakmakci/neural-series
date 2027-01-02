@@ -19,7 +19,7 @@ const UNITS = ["neuralsnap/test-annotate", "neuralsnap/test-grab", "neuralpulse/
 const LANES = [
   ["neuralpulse/test-pulse", "neuralhub/test-hub", "shared/test-theme-e2e"],
   ["shared/test-lang-e2e", "shared/test-update-e2e", "neuralweb/test-close"],
-  ["neuralview/test-view", "neuralweb/test-web", "neuralweb/test-passwords"],
+  ["neuralview/test-view", "neuralweb/test-web", "neuralweb/test-passwords", "neuralweb/test-translate"],
 ];
 // The boxed tests share one clipboard (not the user's), so the clipboard's own test runs when the others are done.
 const LAST = ["shared/test-clipboard"];

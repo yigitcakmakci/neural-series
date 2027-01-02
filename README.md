@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yigitcakmakci/neural-series/releases/latest"><img src="https://img.shields.io/badge/release-v1.9.0-fcee0a?style=for-the-badge&labelColor=0c0d15" alt="Release v1.9.0"></a>
-  <img src="https://img.shields.io/badge/codename-Uskudar-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Codename: Uskudar">
+  <a href="https://github.com/yigitcakmakci/neural-series/releases/latest"><img src="https://img.shields.io/badge/release-v1.10.0-fcee0a?style=for-the-badge&labelColor=0c0d15" alt="Release v1.10.0"></a>
+  <img src="https://img.shields.io/badge/codename-Balat-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Codename: Balat">
   <a href="https://github.com/yigitcakmakci/neural-series/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/yigitcakmakci/neural-series/build.yml?branch=main&style=for-the-badge&labelColor=0c0d15&label=build" alt="Build status"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Windows 10 and 11, 64-bit">
   <img src="https://img.shields.io/badge/Electron-44.5.1-00f0ff?style=for-the-badge&labelColor=0c0d15" alt="Electron 44.5.1">
@@ -62,19 +62,19 @@ They are not mock-ups. They are the tools I use every day:
 
 | | Unit | Model | Version | What it is |
 |:-:|---|:-:|:-:|---|
-| <img src="apps/neuralcalc/icon.png" width="44" alt=""> | **NeuralCalc** | `KX-9` | 1.9.0 | Scientific calculator with a readout screen, memory and keyboard input |
-| <img src="apps/neuralpad/icon.png" width="44" alt=""> | **NeuralPad** | `NP-7` | 1.9.0 | Tabbed notepad with find and replace, encodings, sessions and themes |
-| <img src="apps/neuralnav/icon.png" width="44" alt=""> | **NeuralNav** | `NV-4` | 1.9.0 | Tabbed file explorer that can stand in for Windows File Explorer |
-| <img src="apps/neuralterm/icon.png" width="44" alt=""> | **NeuralTerm** | `NT-5` | 1.9.0 | Terminal for PowerShell, PowerShell 7, Command Prompt, Git Bash and WSL |
-| <img src="apps/neuralweb/icon.png" width="44" alt=""> | **NeuralWeb** | `NW-1` | 1.9.0 | Chromium-based web browser with an ad and tracker shield and a password manager |
-| <img src="apps/neuralview/icon.png" width="44" alt=""> | **NeuralView** | `VW-3` | 1.9.0 | Image viewer with folder browsing, zoom, lossless JPEG rotation and EXIF details |
-| <img src="apps/neuraldeck/icon.png" width="44" alt=""> | **NeuralDeck** | `DK-0` | 1.9.0 | Launcher and command palette on a global shortcut: apps, folders, files, sums, searches |
-| <img src="apps/neuralpulse/icon.png" width="44" alt=""> | **NeuralPulse** | `PL-2` | 1.9.0 | System monitor: CPU, memory, disk, network and GPU graphs, and the processes |
-| <img src="apps/neuralsnap/icon.png" width="44" alt=""> | **NeuralSnap** | `SN-8` | 1.9.0 | Screenshot tool on a global shortcut: a region, a window or the screen; arrows, text, pixelate, pin |
-| <img src="apps/neuralhub/icon.png" width="44" alt=""> | **NeuralHub** | `HB-4` | 1.9.0 | Project hub for the Claude desktop app: every project in large type, the ones waiting for your answer first, and a box to answer without opening Claude |
-| <img src="apps/neuralkarf/icon.png" width="44" alt=""> | **NeuralKarf** | `KF-1` | 1.9.0 | Wake word for the Claude desktop app: say "Karf" and its voice mode opens, with the speech waves at the top of the screen |
+| <img src="apps/neuralcalc/icon.png" width="44" alt=""> | **NeuralCalc** | `KX-9` | 1.10.0 | Scientific calculator with a readout screen, memory and keyboard input |
+| <img src="apps/neuralpad/icon.png" width="44" alt=""> | **NeuralPad** | `NP-7` | 1.10.0 | Tabbed notepad with find and replace, encodings, sessions and themes |
+| <img src="apps/neuralnav/icon.png" width="44" alt=""> | **NeuralNav** | `NV-4` | 1.10.0 | Tabbed file explorer that can stand in for Windows File Explorer |
+| <img src="apps/neuralterm/icon.png" width="44" alt=""> | **NeuralTerm** | `NT-5` | 1.10.0 | Terminal for PowerShell, PowerShell 7, Command Prompt, Git Bash and WSL |
+| <img src="apps/neuralweb/icon.png" width="44" alt=""> | **NeuralWeb** | `NW-1` | 1.10.0 | Chromium-based web browser with an ad and tracker shield and a password manager |
+| <img src="apps/neuralview/icon.png" width="44" alt=""> | **NeuralView** | `VW-3` | 1.10.0 | Image viewer with folder browsing, zoom, lossless JPEG rotation and EXIF details |
+| <img src="apps/neuraldeck/icon.png" width="44" alt=""> | **NeuralDeck** | `DK-0` | 1.10.0 | Launcher and command palette on a global shortcut: apps, folders, files, sums, searches |
+| <img src="apps/neuralpulse/icon.png" width="44" alt=""> | **NeuralPulse** | `PL-2` | 1.10.0 | System monitor: CPU, memory, disk, network and GPU graphs, and the processes |
+| <img src="apps/neuralsnap/icon.png" width="44" alt=""> | **NeuralSnap** | `SN-8` | 1.10.0 | Screenshot tool on a global shortcut: a region, a window or the screen; arrows, text, pixelate, pin |
+| <img src="apps/neuralhub/icon.png" width="44" alt=""> | **NeuralHub** | `HB-4` | 1.10.0 | Project hub for the Claude desktop app: every project in large type, the ones waiting for your answer first, and a box to answer without opening Claude |
+| <img src="apps/neuralkarf/icon.png" width="44" alt=""> | **NeuralKarf** | `KF-1` | 1.10.0 | Wake word for the Claude desktop app: say "Karf" and its voice mode opens, with the speech waves at the top of the screen |
 
-The series itself is versioned as a whole: **Neural Series 1.9.0, codename "Uskudar"**, built on Electron 44.5.1.
+The series itself is versioned as a whole: **Neural Series 1.10.0, codename "Balat"**, built on Electron 44.5.1.
 See [Versions](#versions) and the [changelog](CHANGELOG.md).
 
 > [!NOTE]
@@ -90,11 +90,11 @@ See [Versions](#versions) and the [changelog](CHANGELOG.md).
 **Requirements:** Windows 10 or 11 (64-bit), about 1.7 GB of disk space. The apps carry their own typefaces and work
 offline; NeuralWeb needs a connection to browse, of course, and to refresh its blocking lists.
 
-1. Download **`Neural-Setup-1.9.0.exe`** from the [latest release](https://github.com/yigitcakmakci/neural-series/releases/latest).
+1. Download **`Neural-Setup-1.10.0.exe`** from the [latest release](https://github.com/yigitcakmakci/neural-series/releases/latest).
 2. Run it. The setup is not code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Choose
    **More info → Run anyway**. You can compare the file's SHA-256 with the one in the release notes first:
    ```powershell
-   Get-FileHash .\Neural-Setup-1.9.0.exe -Algorithm SHA256
+   Get-FileHash .\Neural-Setup-1.10.0.exe -Algorithm SHA256
    ```
 3. Follow the wizard: pick the apps and the folder (default `%USERPROFILE%\Neural`), choose how far the apps may hook
    into Windows, then which apps start with Windows and whether to check for new versions (*Seçenekler*, Options).
@@ -152,13 +152,13 @@ The switches are Turkish, whatever the interface language.
 
 ```powershell
 # install everything silently with the default options
-.\Neural-Setup-1.9.0.exe /sessiz
+.\Neural-Setup-1.10.0.exe /sessiz
 
 # pick apps, options and folder; write a log
-.\Neural-Setup-1.9.0.exe /sessiz /uygulamalar:NeuralWeb,NeuralTerm /secenekler:baslat,web,nt /hedef:D:\Apps\Neural /gunluk:C:\Temp\neural.log
+.\Neural-Setup-1.10.0.exe /sessiz /uygulamalar:NeuralWeb,NeuralTerm /secenekler:baslat,web,nt /hedef:D:\Apps\Neural /gunluk:C:\Temp\neural.log
 
 # install in English, whatever Windows' language (/dil:tr for Turkish)
-.\Neural-Setup-1.9.0.exe /sessiz /dil:en
+.\Neural-Setup-1.10.0.exe /sessiz /dil:en
 
 # uninstall silently (add /veriler to delete settings and personal data too)
 & "$env:USERPROFILE\Neural\Ortak\NeuralKaldir.exe" /kaldir /sessiz
@@ -342,6 +342,12 @@ and your most visited sites. Searches and suggestions come from Google.
   turns it off for a single site.
 - **Passwords (*Şifreler*):** offers to save sign-ins, fills them in, and keeps them encrypted with your Windows account.
   Showing a saved password asks for **Windows Hello** first.
+- **Translation (*Çeviri*):** on a page in another language a bar offers *Türkçeye çevir* (Translate to English, when the
+  series speaks English). Google Translate then shows the page in the same tab, links in it stay translated, and *ASLINI
+  GÖSTER* in the address bar leads back. Right-click selected text to open just that in Google Translate. NeuralWeb works
+  out the language on your PC; Google learns a page's address only when you choose to translate it. Google opens the page
+  itself, so pages behind a sign-in cannot be translated, and now and then it first asks whether you are a person. The bar
+  can be told not to ask for a language or a site, or switched off (*Ayarlar → Çeviri*).
 - **Import from Edge (*Edge'den aktar*):** copies bookmarks, history and saved passwords from Microsoft Edge in one go;
   Edge keeps its own data.
 - Tabs and private windows (*gizli pencere*), bookmarks bar and manager, history, downloads, find in page, zoom, print,
@@ -651,7 +657,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 `build.ps1` restores the exact dependency versions from the lock files (Electron, xterm.js, the typefaces from
 [Fontsource](https://fontsource.org/), the Ghostery ad blocker), stages every app as the setup installs it in
 `out\stage` (with its `fonts\` folder), compiles the helpers and the setup, and writes
-`out\Neural-Setup-1.9.0.exe` together with its SHA-256. Run it with `-SkipNpm` to reuse the existing `node_modules`.
+`out\Neural-Setup-1.10.0.exe` together with its SHA-256. Run it with `-SkipNpm` to reuse the existing `node_modules`.
 
 **On GitHub.** The same build runs on [GitHub Actions](https://github.com/yigitcakmakci/neural-series/actions/workflows/build.yml)
 for every push and pull request, followed by the unit tests; the setup and its release notes are kept with the run
@@ -661,7 +667,7 @@ for 14 days. A version tag also opens a draft release with the setup, its SHA-25
 To try a build without touching your Windows settings, install it in test mode:
 
 ```powershell
-.\out\Neural-Setup-1.9.0.exe /test /hedef:$env:TEMP\neural-test\Neural
+.\out\Neural-Setup-1.10.0.exe /test /hedef:$env:TEMP\neural-test\Neural
 ```
 
 Other tools: `tools\make-icons.ps1` redraws every icon, `node tools\make-fonts-css.js` rewrites the font style sheets
@@ -677,7 +683,8 @@ Build first: the README images and some tests use `out\`.
 
 | Release | Codename | Date | Notes |
 |---|---|---|---|
-| **1.9.0** | **Uskudar** | 2027-01-01 | Two new units for the Claude desktop app: the NeuralHub HB-4 project hub and the NeuralKarf KF-1 wake word |
+| **1.10.0** | **Balat** | 2027-01-02 | NeuralWeb translates pages and selected text with Google Translate, when you ask |
+| 1.9.0 | Uskudar | 2027-01-01 | Two new units for the Claude desktop app: the NeuralHub HB-4 project hub and the NeuralKarf KF-1 wake word |
 | 1.8.1 | Taksim | 2027-01-01 | Copying pictures works again in NeuralSnap and NeuralView; NeuralWeb clears a copied password from the clipboard |
 | 1.8.0 | Taksim | 2026-11-11 | New unit: the NeuralSnap SN-8 screenshot tool, and NeuralDeck's `snap` command |
 | 1.7.0 | Moda | 2026-11-11 | New unit: the NeuralPulse PL-2 system monitor, and NeuralDeck's `cpu` command |
@@ -692,19 +699,19 @@ Build first: the README images and some tests use `out\`.
 | 1.0.1 | Neo-Istanbul | 2026-10-22 | Bundled typefaces: the apps no longer load fonts from Google Fonts |
 | 1.0.0 | Neo-Istanbul | 2026-10-22 | First public release: five apps, the setup and uninstaller |
 
-| Unit | Model | 1.0.0 | 1.0.1 | 1.1.0 | 1.1.1 | 1.2.0 | 1.2.1 | 1.3.0 | 1.4.0 | 1.5.0 | 1.6.0 | 1.7.0 | 1.8.0 | 1.8.1 | 1.9.0 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| NeuralCalc | `KX-9` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralPad | `NP-7` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralNav | `NV-4` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralTerm | `NT-5` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralWeb | `NW-1` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralView | `VW-3` | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralDeck | `DK-0` | | | | | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| NeuralPulse | `PL-2` | | | | | | | | | | | ✔ | ✔ | ✔ | ✔ |
-| NeuralSnap | `SN-8` | | | | | | | | | | | | ✔ | ✔ | ✔ |
-| NeuralHub | `HB-4` | | | | | | | | | | | | | | ✔ |
-| NeuralKarf | `KF-1` | | | | | | | | | | | | | | ✔ |
+| Unit | Model | 1.0.0 | 1.0.1 | 1.1.0 | 1.1.1 | 1.2.0 | 1.2.1 | 1.3.0 | 1.4.0 | 1.5.0 | 1.6.0 | 1.7.0 | 1.8.0 | 1.8.1 | 1.9.0 | 1.10.0 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| NeuralCalc | `KX-9` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralPad | `NP-7` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralNav | `NV-4` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralTerm | `NT-5` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralWeb | `NW-1` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralView | `VW-3` | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralDeck | `DK-0` | | | | | | | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralPulse | `PL-2` | | | | | | | | | | | ✔ | ✔ | ✔ | ✔ | ✔ |
+| NeuralSnap | `SN-8` | | | | | | | | | | | | ✔ | ✔ | ✔ | ✔ |
+| NeuralHub | `HB-4` | | | | | | | | | | | | | | ✔ | ✔ |
+| NeuralKarf | `KF-1` | | | | | | | | | | | | | | ✔ | ✔ |
 
 Version numbers follow [Semantic Versioning](https://semver.org/). Every major and minor release gets a codename from
 the map of Neo-Istanbul; patch releases (1.0.x, 1.1.x, 1.2.x, ...) keep the codename of their line. Details are in the
@@ -734,6 +741,8 @@ the map of Neo-Istanbul; patch releases (1.0.x, 1.1.x, 1.2.x, ...) keep the code
 - The typefaces are bundled with the apps, so no font is ever fetched from the internet. NeuralView reads your pictures
   and their EXIF data on your PC only. The series' theme, language and update state are small local files in
   `%APPDATA%\NeuralSeries`.
+- NeuralWeb sends a page's address, or the text you selected, to Google Translate only when you ask for a translation;
+  Google then reads that page. The guess at a page's language is made on your PC.
 - NeuralWeb sends what you type in the address bar to Google for suggestions and search, like most browsers. It
   refreshes its blocking lists from GitHub every few days and, like Chromium, downloads its Turkish and English
   spell-check dictionaries from Google's servers once. Everything else is traffic to the sites you visit.

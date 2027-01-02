@@ -61,6 +61,9 @@ class Store {
       certExceptions: [],
       importOffered: false,
       passwordsOffer: true,
+      translateOffer: true,       // ask on pages in another language
+      translateNeverLangs: [],    // languages and sites it does not ask about
+      translateNeverSites: [],
       shield: { enabled: true, allow: [], total: 0, day: "", today: 0, updated: 0, rules: 0, error: null },
     }, this.settings.data);
     this.bookmarks = new JsonFile(path.join(dir, "bookmarks.json"), () => ({

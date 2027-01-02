@@ -16,6 +16,8 @@ async function load() {
   for (const r of document.querySelectorAll('input[name="startup"]')) r.checked = r.value === s.startup;
   $("#dl-dir").textContent = s.downloadDir;
   $("#ask-path").checked = !!s.askDownloadPath;
+  $("#tr-offer").checked = s.translateOffer !== false;
+  renderNever({ langs: s.translateNeverLangs || [], sites: s.translateNeverSites || [] });
   renderPermissions();
   $("#versions").textContent = `${T("set.version", { version: s.versions.app })} · Chromium ${s.versions.chrome} · Electron ${s.versions.electron}`;
 }
@@ -57,6 +59,22 @@ function renderPermissions() {
   }
 }
 
+// Languages and sites the translation bar does not ask about.
+function renderNever({ langs, sites }) {
+  const box = $("#tr-never");
+  const names = new Intl.DisplayNames([T.locale], { type: "language" });
+  box.replaceChildren();
+  if (!langs.length && !sites.length) box.append(el("div", "empty", T("set.tr.never.empty")));
+  for (const [kind, value, label] of [...langs.map((l) => ["lang", l, names.of(l)]), ...sites.map((h) => ["site", h, h])]) {
+    const row = el("div", "allow-row");
+    const b = el("button", "btn", T("dlg.remove"));
+    b.type = "button";
+    b.addEventListener("click", async () => { renderNever(await neural.call("translateForget", kind, value)); toast(T("set.tr.never.removed", { name: label })); });
+    row.append(el("span", null, label), b);
+    box.append(row);
+  }
+}
+$("#tr-offer").addEventListener("change", (e) => neural.call("setSetting", "translateOffer", e.target.checked));
 $("#show-bar").addEventListener("change", (e) => neural.call("setSetting", "showBookmarksBar", e.target.checked));
 $("#sync-theme").addEventListener("change", async (e) => { await neural.call("setSetting", "syncTheme", e.target.checked); load(); });
 for (const r of document.querySelectorAll('input[name="startup"]')) r.addEventListener("change", () => { if (r.checked) neural.call("setSetting", "startup", r.value); });
